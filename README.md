@@ -6,6 +6,8 @@
 
 Real kitchen footage that plays as you scroll, live 3D scenes, and colour that moves with the story.
 
+### [▶ Live demo: sumeyrakarsavran.github.io/simple_restaurant](https://sumeyrakarsavran.github.io/simple_restaurant/)
+
 ![Scrolling through the Ferah site](docs/demo.gif)
 
 [Watch the full-quality video (MP4)](docs/demo.mp4)
