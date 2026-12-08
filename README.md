@@ -1,5 +1,8 @@
 <div align="center">
 
+![Ferah: the hero, a steak and its ingredients flying into the pan](docs/screens/desktop-hero.jpg)
+
+
 # ferah<span>.</span>
 
 **A cinematic, scroll-driven website for a modern Anatolian restaurant.**
@@ -18,26 +21,7 @@ Real kitchen footage that plays as you scroll, live 3D scenes, and colour that m
 
 ---
 
-## What it does
-
-The page is told in chapters. Every chapter has its own colour, and the whole page blends from one to the next as you scroll.
-
-| | Chapter | What moves |
-|---|---|---|
-| **Hero** | *Your table is waiting* | A large empty pan swings in from the side. As you scroll, herbs, pepper, garlic and butter rain onto a hovering steak, tomatoes, mushrooms and onion rings fly in from around it, spin and melt into the pan, and the steak lands with a splash and sizzles. There's no box and no background, and every ingredient is whole. The headline rises in line by line. |
-| **01** | *Love at first pour* | A ladle of sauce poured over fresh noodles. The clip is **scrubbed by the scroll**: scroll down and it pours, scroll up and it rewinds. |
-| **02** | *Butter, then more butter* | A live **3D** cutting board. Three croissants drop onto it and settle with a bounce. |
-| **03** | *Every plate, a canvas* | A chef dots sauce onto a plate, again scrubbed frame by frame with the scroll. |
-| **04** | *Tea, then more tea* | A live **3D** porcelain tea set. The pot and cups fly in and the lids drop into place. |
-| **05** | *A little bit of everything* | A ring of meze plates orbits the headline as you pass. |
-| **06** | *Made from scratch. Every single day.* | A small video card opens out into a full-screen shot of sauce bubbling in the pot. |
-| | Story, menu, visit | The story text lights up word by word, the menu swaps dishes with a soft slide, and the booking card sits beside a looping pour. |
-
 ## Screenshots
-
-### Hero
-
-![Hero](docs/screens/desktop-hero.jpg)
 
 ### The dishes
 
@@ -66,6 +50,21 @@ The page is told in chapters. Every chapter has its own colour, and the whole pa
 | Hero | Pour | Bake | Plating | Tea | Meze | Menu |
 |---|---|---|---|---|---|---|
 | ![](docs/screens/mobile-hero.jpg) | ![](docs/screens/mobile-pour.jpg) | ![](docs/screens/mobile-bake.jpg) | ![](docs/screens/mobile-cake.jpg) | ![](docs/screens/mobile-tea.jpg) | ![](docs/screens/mobile-meze.jpg) | ![](docs/screens/mobile-menu.jpg) |
+
+## What it does
+
+The page is told in chapters. Every chapter has its own colour, and the whole page blends from one to the next as you scroll.
+
+| | Chapter | What moves |
+|---|---|---|
+| **Hero** | *Your table is waiting* | A large empty pan swings in from the side. As you scroll, herbs, pepper, garlic and butter rain onto a hovering steak, tomatoes, mushrooms and onion rings fly in from around it, spin and melt into the pan, and the steak lands with a splash and sizzles. There's no box and no background, and every ingredient is whole. The headline rises in line by line. |
+| **01** | *Love at first pour* | A ladle of sauce poured over fresh noodles. The clip is **scrubbed by the scroll**: scroll down and it pours, scroll up and it rewinds. |
+| **02** | *Butter, then more butter* | A live **3D** cutting board. Three croissants drop onto it and settle with a bounce. |
+| **03** | *Every plate, a canvas* | A chef dots sauce onto a plate, again scrubbed frame by frame with the scroll. |
+| **04** | *Tea, then more tea* | A live **3D** porcelain tea set. The pot and cups fly in and the lids drop into place. |
+| **05** | *A little bit of everything* | A ring of meze plates orbits the headline as you pass. |
+| **06** | *Made from scratch. Every single day.* | A small video card opens out into a full-screen shot of sauce bubbling in the pot. |
+| | Story, menu, visit | The story text lights up word by word, the menu swaps dishes with a soft slide, and the booking card sits beside a looping pour. |
 
 ## Details
 
