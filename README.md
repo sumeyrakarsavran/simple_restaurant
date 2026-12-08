@@ -1,108 +1,111 @@
 <div align="center">
 
-# ferah<span>.</span> lokanta
+# ferah<span>.</span>
 
-**Taze, sade, ışıl ışıl.**
+**A cinematic, scroll-driven website for a modern Anatolian restaurant.**
 
-Gerçek 3D malzemelerin havada süzüldüğü, açık renkli ve sinematik bir restoran web sitesi.
+Real kitchen footage that plays as you scroll, live 3D scenes, and colour that moves with the story.
 
-![Ferah Lokanta giriş ekranı](docs/screens/desktop-hero.jpg)
+![Scrolling through the Ferah site](docs/demo.gif)
 
-`Tek HTML dosyası` · `three.js r170` · `Derleme adımı yok` · `Mobil uyumlu` · `Türkçe`
+[Watch the full-quality video (MP4)](docs/demo.mp4)
+
+`Single HTML file` · `three.js r170` · `No build step` · `Responsive` · `Reduced-motion aware`
 
 </div>
 
 ---
 
-## Ne yapıyor?
+## What it does
 
-Sayfanın yıldızları gerçek nesnelerden fotoğrafla taranmış 3D modeller: **nar, limon, misket limonu, soğan, pirinç tencere ve tahta kaşık.** Krem rengi bir zeminde, gün ışığıyla aydınlatılıp yumuşak gölgelerle sunuluyorlar.
+The page is told in chapters. Every chapter has its own colour, and the whole page blends from one to the next as you scroll.
 
-- **Giriş ekranında** malzemeler bir natürmort gibi dizilip masanın hemen üzerinde hafifçe süzülür.
-- **Aşağı kaydırdıkça** havalanıp yer değiştirirler. Her bölümde bir malzeme öne, büyük ve net olarak gelir; diğerleri arkada, ışıklı bir buğunun içinde yüzer.
-- **Rezervasyon bölümünde** hepsi masaya geri iner: sofra kurulmuştur.
-- **Fareyle** sahne hafifçe kayar (gerçek 3D paralaks). Bir malzemenin üzerine gelince ya da dokununca küçük bir zıplayıp döner.
+| | Chapter | What moves |
+|---|---|---|
+| **Hero** | *Your table is waiting* | Lamb chops searing in a pan, then a flambé, in a framed loop that drifts with the scroll. The headline rises in line by line. |
+| **01** | *Love at first pour* | A ladle of sauce poured over fresh noodles. The clip is **scrubbed by the scroll**: scroll down and it pours, scroll up and it rewinds. |
+| **02** | *Butter, then more butter* | A live **3D** cutting board. Three croissants drop onto it and settle with a bounce. |
+| **03** | *Every plate, a canvas* | A chef dots sauce onto a plate, again scrubbed frame by frame with the scroll. |
+| **04** | *Tea, then more tea* | A live **3D** porcelain tea set. The pot and cups fly in and the lids drop into place. |
+| **05** | *A little bit of everything* | A ring of meze plates orbits the headline as you pass. |
+| **06** | *Made from scratch. Every single day.* | A small video card opens out into a full-screen shot of sauce bubbling in the pot. |
+| | Story, menu, visit | The story text lights up word by word, the menu swaps dishes with a soft slide, and the booking card sits beside a looping pour. |
 
-## Ekran görüntüleri
+## Screenshots
 
-### Bugün tezgâhta
+### Hero
 
-Her bölümde bir malzeme sahneye çıkar: önce nar, sonra limon, sonra bakır tencere.
+![Hero](docs/screens/desktop-hero.jpg)
+
+### The dishes
 
 | | |
 |---|---|
-| ![Nar bölümü](docs/screens/desktop-nar.jpg) | ![Limon bölümü](docs/screens/desktop-limon.jpg) |
-| **01 · Nar:** "Nar ekşisini kendimiz kaynatırız." | **02 · Limon:** "Her tabağın son dokunuşu." |
+| ![01 The pour](docs/screens/desktop-pour.jpg) | ![02 The bake](docs/screens/desktop-bake.jpg) |
+| **01 · The pour:** scroll-scrubbed footage | **02 · The bake:** 3D croissants |
+| ![03 The plating](docs/screens/desktop-cake.jpg) | ![04 The last sip](docs/screens/desktop-tea.jpg) |
+| **03 · The plating:** scroll-scrubbed footage | **04 · The last sip:** 3D tea set |
 
-![Bakır tencere bölümü](docs/screens/desktop-bakir.jpg)
-<p align="center"><b>03 · Bakır tencere:</b> "Kısık ateş, acelesiz tencere."</p>
+### Meze and the kitchen
 
-### Hikâyemiz
+| | |
+|---|---|
+| ![Meze ring](docs/screens/desktop-meze.jpg) | ![Kitchen reel](docs/screens/desktop-reel.jpg) |
 
-Metin, siz kaydırdıkça kelime kelime aydınlanır; malzemeler kenarlarda süzülmeye devam eder.
+### Story, menu and booking
 
-![Hikâyemiz bölümü](docs/screens/desktop-hikaye.jpg)
+| | |
+|---|---|
+| ![Story](docs/screens/desktop-story.jpg) | ![Menu](docs/screens/desktop-menu.jpg) |
+| ![Visit and booking](docs/screens/desktop-visit.jpg) | ![Footer](docs/screens/desktop-footer.jpg) |
 
-### Menü
+### On a phone
 
-Sekmeli menü: başlangıçlar, ana yemekler, tatlılar ve içecekler. Vegan, vejetaryen ve acılı etiketleriyle. Kart buzlu cam gibi; arkasından geçen malzemeler bulanık görünür.
+| Hero | Pour | Bake | Plating | Tea | Meze | Menu |
+|---|---|---|---|---|---|---|
+| ![](docs/screens/mobile-hero.jpg) | ![](docs/screens/mobile-pour.jpg) | ![](docs/screens/mobile-bake.jpg) | ![](docs/screens/mobile-cake.jpg) | ![](docs/screens/mobile-tea.jpg) | ![](docs/screens/mobile-meze.jpg) | ![](docs/screens/mobile-menu.jpg) |
 
-![Menü bölümü](docs/screens/desktop-menu.jpg)
+## Details
 
-### Rezervasyon ve ziyaret
+- **Scroll-scrubbed video.** Two clips are cut into WebP frame sequences and drawn to a canvas, so they play forwards and backwards with the scroll. Frames load only when a section is about to come into view.
+- **Live 3D.** The croissants and tea set are real glTF models rendered with three.js: soft studio lighting, soft shadows, and motion tied to the scroll. Each scene is pinned to its place in the page layout, so it lines up on any screen size.
+- **Calm scrolling.** Mouse-wheel scrolling is slowed a little and eased to a stop, so each scene plays out at a relaxed pace. Touch, keyboard and links scroll natively.
+- **Colour that follows the story.** Each section declares its own background and text colour, and the page blends between them as you scroll. Side dots show where you are.
+- **Menu.** Tabs for starters, mains, desserts and drinks, with vegan, vegetarian and spicy labels. Hovering a dish swaps the large preview.
+- **Booking form.** Past dates can't be picked and Mondays (closed) are refused. The header shows "Open now" or "Closed" based on Istanbul time.
+- **Accessibility.** Keyboard-friendly tabs, visible focus rings and alt text. With *reduced motion* switched on, animations stop and everything is shown at once.
+- **Resilient.** If WebGL or the models fail to load, the page still reads in full.
 
-Tarih, saat, kişi sayısı, ad ve telefonla masa ayırtma formu. Malzemeler bu bölümde masaya iner.
+## Run it locally
 
-![Rezervasyon bölümü](docs/screens/desktop-rezervasyon.jpg)
-
-### Kapanış
-
-![Alt bilgi](docs/screens/desktop-footer.jpg)
-
-### Mobilde
-
-Telefonda öne çıkan malzeme ekranın üst yarısına geçer, metin altta buzlu bir kartın içinde okunur.
-
-| Giriş | Nar | Bakır tencere | Menü |
-|---|---|---|---|
-| ![Mobil giriş](docs/screens/mobile-hero.jpg) | ![Mobil nar](docs/screens/mobile-nar.jpg) | ![Mobil bakır tencere](docs/screens/mobile-bakir.jpg) | ![Mobil menü](docs/screens/mobile-menu.jpg) |
-
-## Öne çıkan ayrıntılar
-
-- **Canlı açık/kapalı durumu:** İstanbul saatine göre hesaplanır ("Şu an açığız" / "Bugün kapalıyız · Salı 12:00").
-- **Akıllı form:** geçmiş tarihler seçilemez, kapalı olunan pazartesi günü kabul edilmez.
-- **Yükleme ekranı:** modeller inerken ilerleme çubuğu gösterir; malzemeler yukarıdan sırayla sahneye düşer.
-- **Erişilebilirlik:** klavyeyle gezilebilen menü sekmeleri, görünür odak çizgileri, "Menüye geç" bağlantısı. Hareket azaltma tercihi açık olan cihazlarda animasyonlar durur, içerik hemen görünür.
-- **Dayanıklı:** WebGL çalışmazsa ya da modeller yüklenemezse sayfa yine de eksiksiz okunur.
-
-## Çalıştırma
-
-Klasörde yerel bir sunucu başlatın:
+Start any static server in the project folder:
 
 ```bash
 python -m http.server 5173
 ```
 
-Sonra tarayıcıda `http://localhost:5173` adresini açın.
+Then open `http://localhost:5173`.
 
-İnternette yayınlamak için **GitHub Pages** yeterli: depoda **Settings → Pages** bölümünden kaynak olarak `main` dalını ve `/ (root)` klasörünü seçin.
+To publish it, GitHub Pages is enough: **Settings → Pages**, source `main`, folder `/ (root)`.
 
-## Teknik
+## Tech
 
 | | |
 |---|---|
-| Yapı | Tek `index.html`: HTML, CSS ve JavaScript bir arada |
-| 3D | [three.js](https://threejs.org) r170, glTF modeller, VSM yumuşak gölgeler, ortam aydınlatması |
-| Yazı tipleri | Fraunces (başlıklar) ve Inter (metin), Google Fonts |
-| Animasyon | Kaydırmaya bağlı sahne geçişleri, yumuşatılmış hareket, bölüm bazlı yerleşim (masaüstü ve mobil ayrı) |
-| Boyut | Sayfa yaklaşık 60 KB; 3D modeller toplam yaklaşık 8 MB |
+| Structure | One `index.html` with inline CSS and JavaScript, plus an `assets/` folder |
+| 3D | [three.js](https://threejs.org) r170, glTF models, room-environment lighting, neutral tone mapping |
+| Video | H.264 MP4 loops and WebP frame sequences, cut and encoded with ffmpeg |
+| Type | Fraunces (display) and Inter (text) from Google Fonts |
+| Motion | Scroll-linked progress per section, pinned sticky scenes, CSS custom properties driven from one animation loop |
 
-## Canlıya almadan önce
+## Before going live
 
-- **Rezervasyon formu bir yere bağlı değil.** Gönderince yalnızca teşekkür mesajı gösterir; talep hiçbir yere gitmez. Bir rezervasyon sistemine veya form servisine bağlanmalı.
-- **İçerik örnektir:** isim, adres, saatler ve yemekler. Menüde fiyat yok; Instagram ve harita bağlantıları henüz bir yere gitmiyor.
-- **3D modeller Poly Haven'ın sunucusundan yükleniyor.** Canlı sitede dosyaları indirip kendi sunucunuzdan vermeniz önerilir.
+- **The booking form isn't connected.** It shows a thank-you message, but the request isn't sent anywhere. Hook it up to a booking system or a form service.
+- **The content is placeholder:** the name, address, hours and dishes. The menu has no prices, and the Instagram and map links don't point anywhere yet.
+- **The 3D models load from Poly Haven's CDN.** For production, download them and serve them yourself.
 
-## Krediler
+## Credits
 
-3D modeller: [Poly Haven](https://polyhaven.com), CC0 lisanslı (nar, limon, misket limonu, soğan, pirinç tencere, tahta kaşık).
+- **Footage:** [Pexels](https://www.pexels.com) videos [7818021](https://www.pexels.com/video/7818021/) (flambé), [40995590](https://www.pexels.com/video/40995590/) (sauce over noodles), [7008581](https://www.pexels.com/video/7008581/) (plating) and [19286021](https://www.pexels.com/video/19286021/) (sauce in the pot), used under the [Pexels License](https://www.pexels.com/license/).
+- **Dish photos:** [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license), cut out locally.
+- **3D models:** [Poly Haven](https://polyhaven.com), CC0 (croissant, wooden cutting board, tea set).

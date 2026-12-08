@@ -1,263 +1,328 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ferah Lokanta — Taze, sade, ışıl ışıl · Moda, İstanbul</title>
-<meta name="description" content="Ferah Lokanta: Moda'da güneş alan bir mevsim lokantası. Pazardan gelen taze ürünlerle ev usulü Anadolu yemekleri.">
-<meta name="theme-color" content="#f8f4ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='12' fill='%23c8372d'/%3E%3Cpath d='M12 6l2 3 2-3 2 3 2-3v4h-8z' fill='%23c8372d'/%3E%3C/svg%3E">
+<title>Ferah — Anatolian Kitchen · Moda, Istanbul</title>
+<meta name="description" content="Ferah is a sunlit Anatolian kitchen in Moda, Istanbul. Market produce, slow pots and plates made for sharing.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c65a36'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f6f1e7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://dl.polyhaven.org" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <!--
-  3D modeller: Poly Haven (polyhaven.com), CC0 lisanslı — nar, limon, misket limonu, soğan, pirinç tencere, tahta kaşık.
-  Canlıya alırken dosyaları kendi sunucunuza indirip MODELS yolunu güncellemeniz önerilir.
+  3D models: Poly Haven (polyhaven.com), CC0. Dish photos: Unsplash (unsplash.com/license), cut out locally.
 -->
 <style>
-html,body{background:#f8f4ec}
+html,body{background:var(--bgc,#f6f1e7)}
 :root{
-  --bg:#f8f4ec; --paper:#fffdf8; --ink:#1d1a16;
-  --ink-2:rgba(29,26,22,.68); --ink-3:rgba(29,26,22,.46); --line:rgba(29,26,22,.12);
-  --accent:#c8372d; --accent-2:#ad2b22; --on-accent:#fff8f1;
+  --cream:#f6f1e7; --paper:#fffcf6; --ink:#1f1a15;
+  --bgc:#f6f1e7; --fgc:#1f1a15;
+  --muted:rgba(31,26,21,.62); --line:rgba(31,26,21,.12);
+  --terra:#c65a36; --terra-2:#ad4a29;
   --serif:"Fraunces","Iowan Old Style",Georgia,serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gutter:clamp(20px,5vw,80px);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-::selection{background:rgba(200,55,45,.2)}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--sans);color:var(--fgc);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:rgba(198,90,54,.25)}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+img{display:block;max-width:100%}
 svg{display:block}
-.skip{position:fixed;left:16px;top:-60px;z-index:70;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;transition:top .2s}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-60px;z-index:80;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;transition:top .2s}
 .skip:focus{top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- ambient light, grain, 3D canvas ---------- */
-.sun{position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(70vw 62vh at 90% -10%,rgba(255,221,166,.34),transparent 62%),
-  radial-gradient(60vw 50vh at -12% 112%,rgba(255,236,212,.55),transparent 60%)}
-.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.055;mix-blend-mode:multiply;
+/* ---------- layers ---------- */
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block}
+.tags3d{position:fixed;inset:0;z-index:4;pointer-events:none}
+.tag3d{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(255,252,246,.86);border:1px solid rgba(31,26,21,.08);box-shadow:0 8px 24px -10px rgba(60,35,15,.3);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink);white-space:nowrap;opacity:0;will-change:transform,opacity}
+.tag3d i{width:7px;height:7px;border-radius:50%;background:var(--terra)}
 main{position:relative;z-index:2}
 
 /* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.loader{position:fixed;inset:0;z-index:70;background:var(--cream);color:var(--ink);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
 .is-ready .loader{opacity:0;visibility:hidden}
 html:not(.js) .loader{display:none}
 .loader__in{display:grid;justify-items:center;gap:20px}
-.loader .wm{font-size:48px}
+.loader .wm{font-size:46px}
 .loader__bar{width:160px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
 .loader__bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,.05));transition:transform .4s var(--ease)}
-.loader__txt{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+.loader__txt{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- wordmark + nav ---------- */
-.wm{font-family:var(--serif);font-weight:480;font-size:30px;line-height:1;letter-spacing:-.045em;font-variation-settings:"opsz" 96;display:inline-flex;align-items:baseline;white-space:nowrap}
-.wm i{font-style:normal;color:var(--accent)}
-.wm small{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin-left:12px;transform:translateY(-5px)}
-.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);padding:20px var(--gutter);transition:padding .45s var(--ease),background-color .45s,box-shadow .45s,transform .9s var(--ease)}
-.nav.is-scrolled{padding-block:12px;background:rgba(248,244,236,.82);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
-.nav__links{display:flex;gap:clamp(18px,2.4vw,34px);margin-left:auto;font-size:14.5px;font-weight:500}
-.nav__links a{position:relative;padding:8px 0}
-.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.nav__links a:hover::after{transform:scaleX(1)}
-.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2);white-space:nowrap}
-.status i{width:7px;height:7px;border-radius:50%;background:#a39b90;box-shadow:0 0 0 4px rgba(163,155,144,.18);flex:none}
-.status.is-open i{background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.16)}
-.burger{display:none;position:relative;width:44px;height:44px;border-radius:50%;background:rgba(255,253,248,.8);border:1px solid var(--line);flex:none}
-.burger span{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .4s var(--ease)}
+/* ---------- wordmark, nav, dots ---------- */
+.wm{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1;letter-spacing:-.04em;font-variation-settings:"opsz" 96;display:inline-flex;align-items:baseline;white-space:nowrap}
+.wm i{font-style:normal;color:var(--terra)}
+.wm small{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-left:12px;transform:translateY(-5px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:20px;padding:18px var(--gutter);color:var(--fgc);transition:transform .9s var(--ease)}
+.nav__links{display:flex;gap:4px;margin:0 auto;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--fgc) 7%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--fgc) 10%,transparent)}
+.nav__links a{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background-color .25s}
+.nav__links a:hover{background:color-mix(in srgb,var(--fgc) 10%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 8px 0 22px;border-radius:999px;background:var(--fgc);color:var(--bgc);font-size:14.5px;font-weight:600;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.pill:active{transform:scale(.97)}
+.pill__ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bgc) 18%,transparent);transition:transform .4s var(--ease)}
+.pill__ic svg{width:14px;height:14px}
+.pill:hover .pill__ic{transform:rotate(-45deg)}
+.pill--ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;padding:0 22px}
+.pill--sm{height:42px;padding:0 6px 0 18px;font-size:14px}
+.pill--sm .pill__ic{width:30px;height:30px}
+.burger{display:none;position:relative;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--fgc) 8%,transparent);flex:none}
+.burger span{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .4s var(--ease)}
 .burger span:first-child{top:18px}.burger span:last-child{top:24px}
 .burger[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
 .burger[aria-expanded="true"] span:last-child{transform:translateY(-3px) rotate(-45deg)}
-.sheet{position:fixed;inset:0;z-index:25;background:rgba(248,244,236,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:110px var(--gutter) 48px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.sheet{position:fixed;inset:0;z-index:35;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:110px var(--gutter) 48px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
 .sheet.is-open{opacity:1;visibility:visible}
-.sheet a.big{font-family:var(--serif);font-size:clamp(40px,11vw,56px);font-weight:380;letter-spacing:-.035em;line-height:1.2}
+.sheet a.big{font-family:var(--serif);font-size:clamp(40px,11vw,56px);font-weight:500;letter-spacing:-.035em;line-height:1.15;text-transform:uppercase}
 .sheet .status{margin-top:28px}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;opacity:.8;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:#a39b90;flex:none}
+.status.is-open i{background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 8px 0 26px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;transition:background-color .25s,transform .25s var(--ease),box-shadow .25s}
-.btn:active{transform:scale(.97)}
-.btn--primary{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 2px rgba(120,25,18,.22),0 12px 30px -6px rgba(200,55,45,.38),inset 0 1px 0 rgba(255,255,255,.2)}
-.btn--primary:hover{background:var(--accent-2)}
-.btn__ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.17);transition:transform .4s var(--ease)}
-.btn__ic svg{width:15px;height:15px}
-.btn:hover .btn__ic{transform:translateX(3px)}
-.btn--sm{height:42px;padding:0 20px;font-size:14px}
-.btn--block{width:100%;justify-content:space-between;margin-top:6px}
-.link-arrow{position:relative;display:inline-flex;align-items:center;gap:10px;height:54px;font-weight:500;font-size:15px}
-.link-arrow::after{content:"";position:absolute;left:0;right:26px;bottom:14px;height:1.5px;background:currentColor;opacity:.25;transition:opacity .3s}
-.link-arrow:hover::after{opacity:1}
-.link-arrow svg{width:16px;height:16px;transition:transform .4s var(--ease)}
-.link-arrow:hover svg{transform:translateX(3px)}
+.dots{position:fixed;right:clamp(14px,2vw,28px);top:50%;z-index:30;transform:translateY(-50%);display:grid;gap:14px;color:var(--fgc)}
+.dots a{position:relative;display:block;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45;transition:opacity .3s,transform .3s var(--ease),background-color .3s}
+.dots a.on{background:currentColor;opacity:1;transform:scale(1.25)}
+.dots a span{position:absolute;right:22px;top:50%;transform:translate(6px,-50%);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.dots a:hover span,.dots a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.dots a:hover{opacity:1}
 
-/* ---------- shared type ---------- */
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
-.h2{font-family:var(--serif);font-weight:360;font-size:clamp(42px,4.9vw,82px);line-height:.98;letter-spacing:-.035em;font-variation-settings:"opsz" 144}
-.h2 em,.h1 em{font-style:italic;font-weight:320;color:rgba(29,26,22,.5)}
-.body{font-size:17px;line-height:1.68;color:var(--ink-2);max-width:30rem}
+/* ---------- type ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor;opacity:.6}
+.mega{font-family:var(--serif);font-weight:560;font-size:clamp(50px,8vw,148px);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;font-variation-settings:"opsz" 144}
+.mega span{display:block}
+.mega em{font-style:italic;font-weight:380;text-transform:none;letter-spacing:-.04em}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5vw,84px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;font-variation-settings:"opsz" 144}
+.body{font-size:17px;line-height:1.65;opacity:.78;max-width:30rem}
 
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--gutter) 120px}
-.hero__copy{max-width:min(40rem,46vw)}
-.h1{font-family:var(--serif);font-weight:370;font-size:clamp(54px,7.4vw,126px);line-height:.93;letter-spacing:-.042em;font-variation-settings:"opsz" 144;margin:26px 0 30px}
-.h1 .line{display:block;overflow:hidden;padding:0 .06em .12em 0;margin-bottom:-.12em}
-.h1 .line>span{display:inline-block}
-.lede{font-size:clamp(16px,1.22vw,18.5px);line-height:1.62;color:var(--ink-2);max-width:31rem}
-.hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:38px}
-.hero__foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:var(--ink-3)}
-.hero__foot b{font-weight:500;color:var(--ink-2)}
-.hero__foot .sep{margin:0 10px;opacity:.5}
-.scrollcue{display:inline-flex;align-items:center;gap:10px}
-.scrollcue svg{width:14px;height:14px}
-
-/* entrance choreography (rest state stays visible without JS) */
+/* entrance */
 .js .nav{transform:translateY(-110%)}
 .is-ready .nav{transform:none}
-.js .rise{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rise{opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
 .is-ready .rise{opacity:1;transform:none;filter:none}
-.js .h1 .line>span{transform:translateY(110%);transition:transform 1.15s var(--ease);transition-delay:var(--d,0s)}
-.is-ready .h1 .line>span{transform:none}
 .js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
 
-/* ---------- chapters ---------- */
-.chapter{position:relative;min-height:135vh;display:flex;align-items:center;padding:0 var(--gutter)}
-.chapter__text{width:min(34rem,40vw)}
-.chapter--r .chapter__text{margin-left:auto}
-.kicker{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
-.kicker b{color:var(--ink);font-weight:600}
-.kicker i{width:48px;height:1px;background:var(--ink);opacity:.22}
-.chapter .h2{margin:24px 0 22px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;list-style:none}
-.tags li{font-size:13px;font-weight:500;padding:9px 15px;border-radius:999px;background:rgba(255,253,248,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,4vw,64px);padding:110px var(--gutter) 90px}
+.hero .mega{margin:22px 0 24px;font-size:clamp(56px,8.6vw,156px)}
+.hero .mega .w1,.hero .mega .w2{display:block;overflow:hidden;padding-bottom:.06em}
+.hero .mega b{display:inline-block;font-weight:inherit}
+.js .hero .mega b{transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.is-ready .hero .mega b{transform:none}
+.hero .lede{font-size:clamp(15px,1.2vw,18px);line-height:1.6;max-width:28rem;opacity:.72}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero__media{justify-self:center;height:min(76vh,54vw);aspect-ratio:3/4;border-radius:30px;overflow:hidden;background:#1a1410;box-shadow:0 50px 100px -40px rgba(40,15,5,.55);transform:translateY(calc(var(--hs,0) * -6vh)) scale(calc(1 - var(--hs,0) * .05))}
+.is-ready .hero__media.rise{transform:translateY(calc(var(--hs,0) * -6vh)) scale(calc(1 - var(--hs,0) * .05))}
+.hero__media video{width:100%;height:100%;object-fit:cover;display:block}
+.hero__meta{position:absolute;left:var(--gutter);right:var(--gutter);bottom:28px;display:flex;justify-content:space-between;font-size:13px}
+.is-ready .hero__meta.rise{opacity:.6}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:96px 22px 40px;gap:26px;align-content:start}
+  .hero .mega{font-size:clamp(48px,14vw,72px);margin:16px 0 16px}
+  .hero__media{height:auto;width:100%;max-height:48vh;aspect-ratio:4/5}
+}
 
-/* ---------- story / manifesto ---------- */
-.about{position:relative;height:210vh}
+/* ---------- DISH SECTIONS (pinned, full colour) ---------- */
+.dish-sec{position:relative;height:210vh;--in:1;--e:1;--pin:0;--out:0;--dir:1}
+.dish-sec__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 calc(var(--gutter) + 30px) 0 calc(var(--gutter) + 40px)}
+.dish-sec--l{--dir:-1}
+.dish-sec--l .dish-sec__copy{order:2}
+.vlabel{position:absolute;left:clamp(16px,2.2vw,34px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.7;display:flex;align-items:center;gap:14px}
+.vlabel::after{content:"";width:1.5px;height:56px;background:currentColor;opacity:.5}
+.ghostnum{position:absolute;right:-2vw;bottom:-12vh;font-family:var(--serif);font-weight:600;font-size:46vw;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.12;transform:translateY(calc((var(--pin) - .5) * -26vh));pointer-events:none;user-select:none}
+.dish-sec--l .ghostnum{right:auto;left:-2vw}
+.dish-sec__copy{position:relative;z-index:2}
+.dish-sec__copy .mega .l1{transform:translateX(calc((1 - var(--e)) * -20vw));opacity:var(--e)}
+.dish-sec__copy .mega .l2{transform:translateX(calc((1 - var(--e)) * 20vw));opacity:var(--e)}
+.dish-sec__copy .eyebrow{margin-bottom:26px}
+.dish-sec__sub{font-size:clamp(16px,1.3vw,19px);line-height:1.6;max-width:27rem;margin:28px 0 30px;opacity:.85}
+.js .dish-sec .fade{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .dish-sec.is-in .fade{opacity:1;transform:none}
+.dish-sec .fade.dim{opacity:.85}
+.dish-sec__art{position:relative;justify-self:center;width:min(36vw,68vh);aspect-ratio:1}
+.dish-sec .mega{font-size:clamp(46px,5.9vw,112px)}
+.dish-sec__art .shadow{position:absolute;inset:8% 4% -6% 8%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,0,.42),transparent);filter:blur(18px);transform:translate(calc((1 - var(--e)) * var(--dir) * 55vw),4%) scale(calc(.6 + .4 * var(--e)))}
+.dish-sec__art .spin{position:absolute;inset:0;transform:translate(calc((1 - var(--e)) * var(--dir) * 55vw),calc(var(--out) * -12vh)) rotate(calc((1 - var(--e)) * var(--dir) * 240deg + var(--pin) * 80deg + var(--out) * 40deg)) scale(calc(.55 + .45 * var(--e)))}
+.dish-sec__art img{width:100%;height:100%}
+.note{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;background:var(--fgc);color:var(--bgc);font-size:12.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.note i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
+.js .dish-sec .note{opacity:0;transform:translateY(14px) scale(.8);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .dish-sec.is-in .note{opacity:1;transform:none}
+.note.n1{left:-4%;top:14%}.note.n2{right:-6%;top:44%}.note.n3{left:8%;bottom:6%}
+
+/* pour: scroll-scrubbed footage */
+.pour{position:relative;justify-self:center;height:min(78vh,60vw);aspect-ratio:3/4;border-radius:30px;overflow:hidden;background:#1a1410;box-shadow:0 50px 90px -30px rgba(40,12,0,.55);transform:translateX(calc((1 - var(--e)) * var(--dir) * 45vw)) rotate(calc((1 - var(--e)) * var(--dir) * 10deg + var(--out) * -3deg)) scale(calc(.78 + .22 * var(--e)))}
+.pour canvas{display:block;width:100%;height:100%}
+.pour__tc{position:absolute;left:16px;bottom:14px;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:calc(1 - var(--pin) * 3)}
+.dish-sec__art[data-3d]{width:min(40vw,72vh)}
+
+/* reel: footage opens to full bleed */
+.reel{position:relative;height:230vh;--g:1;--tx:1}
+.reel__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.reel__frame{position:absolute;inset:0;clip-path:inset(calc((1 - var(--g)) * 16%) calc((1 - var(--g)) * 26%) round calc((1 - var(--g)) * 36px))}
+.reel__frame video{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - var(--g) * .25))}
+.reel__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,2,.15),rgba(20,8,2,.55));opacity:var(--g)}
+.reel__copy{position:relative;z-index:2;text-align:center;color:#fff4e8;display:grid;justify-items:center;gap:22px;padding:0 20px;opacity:var(--tx);transform:scale(calc(1.18 - var(--tx) * .18))}
+.reel__copy .mega{font-size:clamp(44px,7vw,128px)}
+
+/* ---------- MEZE ring ---------- */
+.meze{position:relative;height:250vh}
+.meze__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.meze__copy{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:20px;padding:0 20px}
+.meze__copy .mega{font-size:clamp(40px,5.6vw,98px)}
+.meze__copy .body{max-width:24rem;font-size:16px}
+.ring{position:absolute;inset:0;pointer-events:none}
+.rp{position:absolute;left:50%;top:50%;width:var(--rs,200px);height:var(--rs,200px);margin:calc(var(--rs,200px) / -2) 0 0 calc(var(--rs,200px) / -2);will-change:transform}
+.rp img{width:100%;height:100%;filter:drop-shadow(0 18px 22px rgba(70,35,10,.25))}
+
+/* ---------- STORY ---------- */
+.about{position:relative;height:220vh}
 .about__pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter)}
-.manifesto{font-family:var(--serif);font-weight:350;font-size:clamp(30px,4.1vw,64px);line-height:1.1;letter-spacing:-.03em;max-width:17em;margin-top:28px;font-variation-settings:"opsz" 144}
-.manifesto .w{opacity:.15;transition:opacity .45s ease}
+.manifesto{font-family:var(--serif);font-weight:420;font-size:clamp(30px,4.2vw,66px);line-height:1.08;letter-spacing:-.03em;max-width:17em;margin-top:28px;font-variation-settings:"opsz" 144}
+.manifesto .w{opacity:.14;transition:opacity .45s ease}
 .manifesto .w.on{opacity:1}
 .day{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(28px,6vw,96px);margin-top:56px;text-align:left}
-.day b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.2}
-.day span{font-size:13.5px;color:var(--ink-2)}
+.day b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.2}
+.day span{font-size:13.5px;opacity:.7}
 
-/* ---------- cards (one material) ---------- */
-.card{background:rgba(255,253,248,.74);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);border:1px solid rgba(255,255,255,.85);border-radius:36px;box-shadow:0 1px 2px rgba(70,45,20,.05),0 30px 80px -24px rgba(70,45,20,.16)}
+/* ---------- cards ---------- */
+.card{background:var(--paper);color:var(--ink);border-radius:36px;box-shadow:0 1px 2px rgba(70,45,20,.05),0 40px 90px -30px rgba(70,45,20,.22)}
 
-/* ---------- menu ---------- */
-.menu{position:relative;padding:min(16vh,160px) var(--gutter)}
-.menu .card{max-width:1120px;margin:0 auto;padding:clamp(26px,5vw,76px)}
-.menu__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+/* ---------- MENU ---------- */
+.menu{position:relative;padding:min(14vh,140px) var(--gutter)}
+.menu .card{max-width:1220px;margin:0 auto;padding:clamp(26px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px)}
 .menu__head .h2{font-size:clamp(48px,6vw,96px);margin-top:18px}
-.menu__head .body{max-width:24rem;font-size:15.5px}
-.tabs{display:inline-flex;gap:4px;padding:5px;margin:44px 0 8px;background:rgba(29,26,22,.05);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.menu__head .body{font-size:15.5px;margin-top:18px;opacity:.7}
+.tabs{display:inline-flex;gap:4px;padding:5px;margin:34px 0 8px;background:rgba(31,26,21,.05);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;transition:background-color .25s,color .25s,box-shadow .25s}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px rgba(60,40,20,.09)}
-.panel{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px)}
+.tab{height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;opacity:.7;white-space:nowrap;transition:background-color .25s,opacity .25s,box-shadow .25s}
+.tab:hover{opacity:1}
+.tab[aria-selected="true"]{background:var(--paper);opacity:1;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px rgba(60,40,20,.1)}
 .panel[hidden]{display:none}
-.dish{display:grid;grid-template-columns:38px 1fr;gap:5px 0;padding:24px 0;border-bottom:1px solid var(--line)}
-.dish__n{font-size:12px;font-weight:600;color:var(--ink-3);padding-top:8px;font-variant-numeric:tabular-nums}
-.dish h3{font-family:var(--serif);font-weight:430;font-size:clamp(21px,1.75vw,25px);line-height:1.2;letter-spacing:-.018em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dish p{grid-column:2;font-size:14.5px;color:var(--ink-2)}
-.badge{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2f7a4a;padding:4px 9px;border-radius:999px;background:rgba(47,122,74,.1)}
-.badge--hot{color:var(--accent);background:rgba(200,55,45,.08)}
-.panel .dish{animation:dishIn .7s var(--ease) both}
-.panel .dish:nth-child(2){animation-delay:.05s}.panel .dish:nth-child(3){animation-delay:.1s}.panel .dish:nth-child(4){animation-delay:.15s}.panel .dish:nth-child(5){animation-delay:.2s}.panel .dish:nth-child(6){animation-delay:.25s}
-@keyframes dishIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.menu__foot{margin-top:30px;font-size:13.5px;color:var(--ink-3)}
+.item{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:center;padding:16px 12px;margin:0 -12px;border-radius:18px;border-bottom:1px solid var(--line);cursor:default;transition:background-color .25s}
+.item:hover,.item:focus-visible,.item.is-on{background:rgba(198,90,54,.07)}
+.item .th{grid-row:span 2;width:52px;height:52px;border-radius:50%;overflow:hidden;background:rgba(31,26,21,.06);display:grid;place-items:center;font-size:12px;font-weight:600;opacity:.9}
+.item .th img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.item h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.6vw,24px);line-height:1.2;letter-spacing:-.015em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.item p{font-size:14.5px;opacity:.68}
+.badge{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2f7a4a;padding:4px 9px;border-radius:999px;background:rgba(47,122,74,.1)}
+.badge--hot{color:var(--terra);background:rgba(198,90,54,.1)}
+.panel .item{animation:itemIn .7s var(--ease) both}
+.panel .item:nth-child(2){animation-delay:.05s}.panel .item:nth-child(3){animation-delay:.1s}.panel .item:nth-child(4){animation-delay:.15s}.panel .item:nth-child(5){animation-delay:.2s}
+@keyframes itemIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.menu__foot{margin-top:24px;font-size:13.5px;opacity:.55}
+.preview{position:sticky;top:110px;align-self:start;display:grid;justify-items:center;gap:22px;padding-top:30px}
+.preview__plate{position:relative;width:100%;max-width:440px;aspect-ratio:1}
+.preview__plate::before{content:"";position:absolute;inset:8% 4% -5% 8%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,35,10,.28),transparent);filter:blur(16px)}
+.preview__plate img{position:absolute;inset:0;width:100%;height:100%}
+.preview__plate img.swap{animation:swapIn .9s var(--ease) both}
+@keyframes swapIn{from{opacity:0;transform:translateY(24px) scale(.86)}to{opacity:1;transform:none}}
+.preview__cap{font-family:var(--serif);font-style:italic;font-size:22px;text-align:center;min-height:1.3em}
 
-/* ---------- visit / reservation ---------- */
-.visit{position:relative;min-height:100vh;padding:min(16vh,160px) var(--gutter) 120px;display:grid;grid-template-columns:minmax(0,35rem) 1fr;align-items:center;gap:40px}
+/* ---------- VISIT ---------- */
+.visit{position:relative;min-height:100vh;padding:min(14vh,140px) var(--gutter) 120px;display:grid;grid-template-columns:minmax(0,35rem) 1fr;align-items:center;gap:40px}
 .visit .card{padding:clamp(26px,3.4vw,46px)}
-.visit .h2{font-size:clamp(40px,4.2vw,68px);margin:20px 0 16px}
+.visit .h2{font-size:clamp(40px,4.4vw,72px);margin:20px 0 16px}
 .visit .body{font-size:15.5px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 26px;padding:20px 0;border-block:1px solid var(--line)}
-.info dt{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.info dt{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:6px}
 .info dd{font-size:15px;line-height:1.5}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:grid;gap:7px;margin-bottom:14px}
-.field>span,legend{font-size:12.5px;font-weight:500;color:var(--ink-2)}
-.input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.78);padding:0 16px;font-size:15px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
-.input:focus{outline:none;border-color:rgba(29,26,22,.42);box-shadow:0 0 0 4px rgba(29,26,22,.06)}
-select.input{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%231d1a16' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
+.field>span,legend{font-size:12.5px;font-weight:500;opacity:.75}
+.input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 16px;font-size:15px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.input:focus{outline:none;border-color:rgba(31,26,21,.42);box-shadow:0 0 0 4px rgba(31,26,21,.06)}
+select.input{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%231f1a15' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
 fieldset{border:0;margin-bottom:14px}
 legend{margin-bottom:7px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip span{display:grid;place-items:center;min-width:48px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.72);font-size:14.5px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
-.chip span:hover{border-color:rgba(29,26,22,.3)}
+.chip span{display:grid;place-items:center;min-width:48px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.chip span:hover{border-color:rgba(31,26,21,.3)}
 .chip input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.chip input:focus-visible+span{outline:2px solid var(--terra);outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;height:54px;margin-top:6px;padding:0 8px 0 24px;border-radius:999px;background:var(--terra);color:#fff8f1;font-weight:600;font-size:15px;box-shadow:0 12px 30px -8px rgba(198,90,54,.45);transition:background-color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--terra-2)}
+.btn:active{transform:scale(.98)}
+.btn .pill__ic{background:rgba(255,255,255,.18)}
 .form-ok{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(47,158,91,.1);color:#226a3d;font-size:14.5px;line-height:1.5}
 .is-sent .form-ok{display:block}
-.visit__stage{position:relative;align-self:stretch;min-height:56vh}
-.visit__caption{position:absolute;right:0;bottom:0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink-3)}
+.visit__art{position:relative;justify-self:center;height:min(76vh,58vw);aspect-ratio:3/4}
+.visit__art video{width:100%;height:100%;object-fit:cover;border-radius:32px;box-shadow:0 40px 90px -30px rgba(60,30,10,.45)}
+.visit__cap{position:absolute;right:0;bottom:-7%;font-family:var(--serif);font-style:italic;font-size:24px;opacity:.6}
 
 /* ---------- footer ---------- */
-.foot{position:relative;z-index:3;background:var(--bg);padding:76px var(--gutter) 28px;border-top:1px solid var(--line);overflow:hidden}
+.foot{position:relative;z-index:3;padding:76px var(--gutter) 28px;border-top:1px solid color-mix(in srgb,var(--fgc) 12%,transparent);overflow:hidden}
 .foot__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
-.foot__grid p{font-size:15px;color:var(--ink-2);max-width:22rem;margin-top:14px}
-.foot h4{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+.foot__grid p{font-size:15px;opacity:.7;max-width:22rem;margin-top:14px}
+.foot h4{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin-bottom:12px}
 .foot ul{list-style:none}
 .foot li{font-size:15px;line-height:2}
-.foot a{transition:color .2s}
-.foot a:hover{color:var(--accent)}
-.giant{font-family:var(--serif);font-weight:400;font-size:26.5vw;line-height:.8;letter-spacing:-.065em;margin:60px 0 0 -.05em;white-space:nowrap;font-variation-settings:"opsz" 144}
-.giant i{font-style:normal;color:var(--accent)}
-.foot__base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:26px;font-size:13px;color:var(--ink-3)}
+.foot a:hover{color:var(--terra)}
+.giant{font-family:var(--serif);font-weight:560;font-size:25vw;line-height:.8;letter-spacing:-.06em;margin:60px 0 0 -.05em;white-space:nowrap;text-transform:uppercase;font-variation-settings:"opsz" 144}
+.giant i{font-style:normal;color:var(--terra)}
+.foot__base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:26px;font-size:13px;opacity:.55}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .nav__links,.nav .status{display:none}
   .burger{display:block}
-  .nav .btn--sm{margin-left:auto}
+  .nav .pill{margin-left:auto}
+  .menu .card{grid-template-columns:minmax(0,1fr)}
+  .preview{display:none}
 }
 @media (max-width:760px){
   .wm small{display:none}
-  .wm{font-size:27px}
-  .hero{justify-content:flex-start;padding-top:108px;padding-bottom:0}
-  .hero__copy{max-width:none}
-  .h1{font-size:clamp(46px,13.2vw,66px);margin:20px 0 20px}
-  .lede{font-size:15.5px}
-  .hero__ctas{margin-top:26px;gap:6px 22px}
-  .hero__foot{display:none}
-  .chapter{min-height:118vh;align-items:center;padding-top:40vh;padding-bottom:6vh}
-  .chapter__text,.chapter--r .chapter__text{width:100%;margin:0;padding:22px 22px 24px;border-radius:26px;background:rgba(255,253,248,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8)}
-  .chapter .h2{margin:16px 0 14px}
-  .body{font-size:15.5px}
+  .wm{font-size:26px}
+  .nav{gap:10px}
+  .dots{display:none}
+  .hero__meta{display:none}
+  .hero__a .mega{font-size:clamp(42px,13vw,66px)}
+  .hero__b .mega{font-size:clamp(40px,12.5vw,64px)}
+  .plate{width:min(76vw,42vh)}
+  .dish-sec__pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding:96px 22px 30px 44px;gap:18px}
+  .dish-sec--l .dish-sec__copy{order:0}
+  .dish-sec__art{order:-1;width:min(70vw,38vh);justify-self:center}
+  .dish-sec__copy .eyebrow{margin-bottom:16px}
+  .dish-sec .mega{font-size:clamp(40px,12vw,64px)}
+  .dish-sec__sub{font-size:15.5px;margin:16px 0 20px}
+  .note{font-size:11.5px;padding:7px 11px 7px 8px}
+  .note.n1{left:1%}.note.n2{right:1%;top:auto;bottom:6%}
+  .ghostnum{font-size:80vw;bottom:-6vh}
   .day{grid-template-columns:1fr;gap:16px;text-align:center}
-  .panel{grid-template-columns:1fr}
-  .menu .card{border-radius:28px}
+  .menu .card,.visit .card{border-radius:28px}
   .visit{grid-template-columns:1fr;padding-top:110px}
-  .visit .card{border-radius:28px}
-  .visit__stage{display:none}
+  .visit__art{display:none}
+  .pour{height:min(46vh,92vw);order:-1}
+  .dish-sec__art[data-3d]{width:min(84vw,40vh)}
   .info{grid-template-columns:1fr}
   .foot__grid{grid-template-columns:1fr 1fr}
   .foot__grid>div:first-child{grid-column:1/-1}
 }
 @media (max-height:720px) and (min-width:761px){
-  .h1{font-size:clamp(48px,6.2vw,96px)}
-  .hero{padding-top:100px}
+  .mega{font-size:clamp(46px,6.6vw,118px)}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .rise,.js .reveal{opacity:1;transform:none;filter:none;transition:none}
-  .js .h1 .line>span{transform:none;transition:none}
+  .js .rise,.js .reveal,.js .dish-sec .fade,.js .dish-sec .note{opacity:1;transform:none;filter:none;transition:none}
+  .js .hero__a .mega b{transform:none;transition:none}
   .js .nav{transform:none}
+  .plate img,.hero__cue svg{animation:none}
   .manifesto .w{opacity:1;transition:none}
-  .panel .dish{animation:none}
+  .panel .item,.preview__plate img.swap{animation:none}
 }
 </style>
 <script type="importmap">
@@ -268,166 +333,243 @@ legend{margin-bottom:7px}
 </script>
 </head>
 <body>
-<a class="skip" href="#menu">Menüye geç</a>
+<a class="skip" href="#menu">Skip to the menu</a>
 
 <div class="loader" aria-hidden="true">
   <div class="loader__in">
     <span class="wm">ferah<i>.</i></span>
     <span class="loader__bar"><i></i></span>
-    <span class="loader__txt">Tezgâh hazırlanıyor</span>
+    <span class="loader__txt">Setting the table</span>
   </div>
 </div>
 
-<div class="sun" aria-hidden="true"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
+<div class="tags3d" aria-hidden="true" hidden>
+  <span class="tag3d" data-tag="pom1"><i></i>Pomegranate</span>
+  <span class="tag3d" data-tag="lem1"><i></i>Amalfi lemon</span>
+  <span class="tag3d" data-tag="pot"><i></i>Brass pot</span>
+  <span class="tag3d" data-tag="lime"><i></i>Lime</span>
+  <span class="tag3d" data-tag="onion"><i></i>Sweet onion</span>
+  <span class="tag3d" data-tag="spoon"><i></i>Olive-wood spoon</span>
+</div>
 
 <header class="nav" id="nav">
-  <a class="wm" href="#top" aria-label="Ferah Lokanta, başa dön">ferah<i>.</i><small>lokanta</small></a>
-  <nav class="nav__links" aria-label="Ana menü">
-    <a href="#tezgah">Tezgâh</a><a href="#menu">Menü</a><a href="#hikaye">Hikâyemiz</a><a href="#ziyaret">Ziyaret</a>
+  <a class="wm" href="#top" aria-label="Ferah, back to top">ferah<i>.</i><small>Anatolian kitchen</small></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#dishes">Dishes</a><a href="#meze">Meze</a><a href="#story">Story</a><a href="#menu">Menu</a><a href="#visit">Visit</a>
   </nav>
-  <span class="status" data-status><i></i><span>Saatler: 12:00–23:00</span></span>
-  <a class="btn btn--primary btn--sm" href="#ziyaret">Masa ayırt</a>
-  <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+  <a class="pill pill--sm" href="#visit">Book now <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
 </header>
 
 <div class="sheet" id="sheet" aria-hidden="true">
-  <a class="big" href="#tezgah">Tezgâh</a>
-  <a class="big" href="#menu">Menü</a>
-  <a class="big" href="#hikaye">Hikâyemiz</a>
-  <a class="big" href="#ziyaret">Ziyaret</a>
-  <span class="status" data-status><i></i><span>Saatler: 12:00–23:00</span></span>
+  <a class="big" href="#dishes">Dishes</a>
+  <a class="big" href="#meze">Meze</a>
+  <a class="big" href="#story">Story</a>
+  <a class="big" href="#menu">Menu</a>
+  <a class="big" href="#visit">Visit</a>
+  <span class="status" data-status><i></i><span>Tue–Sun 12:00–23:00</span></span>
 </div>
+
+<nav class="dots" aria-label="Sections"></nav>
 
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero" data-stage="hero" aria-label="Giriş">
+  <section class="hero" data-bg="#f6f1e7" data-fg="#1f1a15" data-dot="Intro" aria-label="Introduction">
     <div class="hero__copy">
-      <p class="eyebrow rise" style="--d:.15s">Moda · Kadıköy — Mevsim lokantası</p>
-      <h1 class="h1"><span class="line"><span style="--d:.25s">Taze, sade,</span></span><span class="line"><span style="--d:.38s"><em>ışıl ışıl.</em></span></span></h1>
-      <p class="lede rise" style="--d:.55s">Sabah pazardan ne geldiyse öğlen tabağınızda. Güneş alan salonumuzda ev usulü Anadolu yemekleri; ne mideyi yorar, ne cebi.</p>
-      <div class="hero__ctas rise" style="--d:.7s">
-        <a class="btn btn--primary" href="#ziyaret">Masa ayırt
-          <span class="btn__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-        <a class="link-arrow" href="#menu">Menüye göz at
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <p class="eyebrow rise" style="--d:.2s">Ferah · Anatolian kitchen · Istanbul</p>
+      <h1 class="mega"><span class="w1"><b style="--d:.3s">Your table</b></span><span class="w2"><b style="--d:.42s"><em>is waiting</em></b></span></h1>
+      <p class="lede rise" style="--d:.6s">Slow pots, open fire and a cellar of Anatolian wine, a short walk from the sea in Moda.</p>
+      <div class="ctas rise" style="--d:.75s">
+        <a class="pill" href="#visit">Reserve a table <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="pill pill--ghost" href="#menu">See the menu</a>
       </div>
     </div>
-    <div class="hero__foot rise" style="--d:.9s">
-      <span>Salı–Pazar <b>12:00–23:00</b><span class="sep">/</span>Pazartesi kapalı</span>
-      <span class="scrollcue">Kaydırın, tezgâh sizi bekliyor
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span>
+    <div class="hero__media rise" style="--d:.45s"><video src="assets/video/fire-flambe.mp4" poster="assets/video/fire-flambe.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
+    <div class="hero__meta rise" style="--d:.9s"><span>Moda, Istanbul</span><span>Tue–Sun · 12:00–23:00</span></div>
+  </section>
+
+  <!-- DISHES -->
+  <div id="dishes">
+  <section class="dish-sec dish-sec--pour" data-bg="#c65a36" data-fg="#fff4e8" data-dot="The pour" aria-labelledby="d1">
+    <div class="dish-sec__pin">
+      <p class="vlabel">Section 01</p>
+      <span class="ghostnum" aria-hidden="true">01</span>
+      <div class="dish-sec__copy">
+        <p class="eyebrow fade">The pour</p>
+        <h2 class="mega" id="d1"><span class="l1">Love at</span><span class="l2">first pour</span></h2>
+        <p class="dish-sec__sub fade" style="--d:.1s">Fresh egg noodles, a ladle of slow tomato and chilli sauce, a hot pan. Six minutes from the pot to your table.</p>
+        <a class="pill fade" style="--d:.2s" href="#menu">Explore the menu <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+      <div class="pour scrub" data-dir="pour" data-frames="111">
+        <canvas width="720" height="960" role="img" aria-label="Tomato sauce poured from a ladle over noodles in a steel pan"></canvas>
+      </div>
     </div>
   </section>
 
-  <!-- CHAPTERS: the ingredients float to each one -->
-  <section class="chapter" id="tezgah" data-stage="nar" aria-labelledby="c1">
-    <div class="chapter__text">
-      <p class="kicker reveal"><b>01</b><i></i>Bugün tezgâhta · Nar</p>
-      <h2 class="h2 reveal" id="c1" style="--d:.08s">Nar ekşisini<br><em>kendimiz kaynatırız.</em></h2>
-      <p class="body reveal" style="--d:.16s">Sonbaharda kasa kasa nar gelir. Ekşisi salatamıza, tanesi tatlımıza karışır; şişede satılan hazır sosları mutfağımıza sokmayız.</p>
-      <ul class="tags reveal" style="--d:.24s"><li>Gavurdağı salatası</li><li>Nar ekşili köz patlıcan</li><li>Narlı muhallebi</li></ul>
+  <section class="dish-sec dish-sec--l" data-bg="#e9ae40" data-fg="#24190e" data-dot="The bake" aria-labelledby="d2">
+    <div class="dish-sec__pin">
+      <p class="vlabel">Section 02</p>
+      <span class="ghostnum" aria-hidden="true">02</span>
+      <div class="dish-sec__copy">
+        <p class="eyebrow fade">The bake</p>
+        <h2 class="mega" id="d2"><span class="l1">Butter, then</span><span class="l2">more butter</span></h2>
+        <p class="dish-sec__sub fade" style="--d:.1s">Laminated by hand the night before, baked at seven in the morning. By ten they are usually gone.</p>
+        <a class="pill fade" style="--d:.2s" href="#menu">Explore the menu <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+      <div class="dish-sec__art" data-3d="bake" role="img" aria-label="Three croissants landing on a wooden board, rendered in 3D">
+        <span class="note n1" style="--d:.25s"><i></i>French butter</span>
+        <span class="note n2" style="--d:.4s"><i></i>72-hour dough</span>
+        <span class="note n3" style="--d:.55s"><i></i>Baked at 7 a.m.</span>
+      </div>
     </div>
   </section>
 
-  <section class="chapter chapter--r" data-stage="limon" aria-labelledby="c2">
-    <div class="chapter__text">
-      <p class="kicker reveal"><b>02</b><i></i>Bugün tezgâhta · Limon</p>
-      <h2 class="h2 reveal" id="c2" style="--d:.08s">Her tabağın<br><em>son dokunuşu.</em></h2>
-      <p class="body reveal" style="--d:.16s">Izgaradan yeni inen levreğe, sıcak mercimeğe, serin cacığa… Bir dilim limon, bir tutam pul biber. Tadı yerine oturtan hep küçük şeylerdir.</p>
-      <ul class="tags reveal" style="--d:.24s"><li>Limonlu levrek</li><li>Mercimek çorbası</li><li>Ev yapımı limonata</li></ul>
+  <section class="dish-sec" data-bg="#5e6e45" data-fg="#f7f1e3" data-dot="The plating" aria-labelledby="d3">
+    <div class="dish-sec__pin">
+      <p class="vlabel">Section 03</p>
+      <span class="ghostnum" aria-hidden="true">03</span>
+      <div class="dish-sec__copy">
+        <p class="eyebrow fade">The plating</p>
+        <h2 class="mega" id="d3"><span class="l1">Every plate,</span><span class="l2">a canvas</span></h2>
+        <p class="dish-sec__sub fade" style="--d:.1s">Sauce drawn by hand, garnish placed with tweezers. Nothing leaves the pass until it looks exactly right.</p>
+        <a class="pill fade" style="--d:.2s" href="#menu">Explore the menu <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+      <div class="pour scrub" data-dir="dots" data-frames="107">
+        <canvas width="600" height="800" role="img" aria-label="A chef drawing a red sauce spiral onto a plate"></canvas>
+      </div>
     </div>
   </section>
 
-  <section class="chapter" data-stage="bakir" aria-labelledby="c3">
-    <div class="chapter__text">
-      <p class="kicker reveal"><b>03</b><i></i>Bugün tezgâhta · Bakır tencere</p>
-      <h2 class="h2 reveal" id="c3" style="--d:.08s">Kısık ateş,<br><em>acelesiz tencere.</em></h2>
-      <p class="body reveal" style="--d:.16s">Kuru fasulyemiz sabah sekizde ocağa girer. Soğanı sabırla kavurur, yemeği bakır tencerede kendi suyunda pişiririz. Öğlen kapağı açtığımızda mahalle kokudan anlar.</p>
-      <ul class="tags reveal" style="--d:.24s"><li>Etli kuru fasulye</li><li>Kuzu incik</li><li>Tereyağlı pilav</li></ul>
+  <section class="dish-sec dish-sec--l" data-bg="#233a5c" data-fg="#f6efe3" data-dot="The last sip" aria-labelledby="d4">
+    <div class="dish-sec__pin">
+      <p class="vlabel">Section 04</p>
+      <span class="ghostnum" aria-hidden="true">04</span>
+      <div class="dish-sec__copy">
+        <p class="eyebrow fade">The last sip</p>
+        <h2 class="mega" id="d4"><span class="l1">Tea, then</span><span class="l2">more tea</span></h2>
+        <p class="dish-sec__sub fade" style="--d:.1s">Brewed strong in the pot and served in fine porcelain. Stay as long as you like; we will keep it coming.</p>
+        <a class="pill fade" style="--d:.2s" href="#visit">Book a table <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+      <div class="dish-sec__art" data-3d="tea" role="img" aria-label="A porcelain tea set assembling itself piece by piece, rendered in 3D">
+        <span class="note n1" style="--d:.25s"><i></i>Fine porcelain</span>
+        <span class="note n2" style="--d:.4s"><i></i>Brewed strong</span>
+        <span class="note n3" style="--d:.55s"><i></i>Refills on us</span>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- MEZE: plates fly in and gather around the table -->
+  <section class="meze" id="meze" data-bg="#f6f1e7" data-fg="#1f1a15" data-dot="Meze" aria-labelledby="mz">
+    <div class="meze__pin">
+      <div class="ring" aria-hidden="true">
+        <div class="rp"><img src="assets/dishes/squash.webp" alt="" width="900" height="900" loading="lazy"></div>
+        <div class="rp"><img src="assets/dishes/chickpea.webp" alt="" width="900" height="900" loading="lazy"></div>
+        <div class="rp"><img src="assets/dishes/dip.webp" alt="" width="900" height="900" loading="lazy"></div>
+        <div class="rp"><img src="assets/dishes/pudding.webp" alt="" width="900" height="900" loading="lazy"></div>
+        <div class="rp"><img src="assets/dishes/hummus.webp" alt="" width="900" height="900" loading="lazy"></div>
+        <div class="rp"><img src="assets/dishes/pumpkin.webp" alt="" width="900" height="900" loading="lazy"></div>
+      </div>
+      <div class="meze__copy">
+        <p class="eyebrow">Section 05 · Meze</p>
+        <h2 class="mega" id="mz"><span>A little bit</span><span><em>of everything</em></span></h2>
+        <p class="body">Order a few plates, pass them around, order a few more. That is how we eat at home, and how we'd like you to eat here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REEL: full-bleed footage opens up as you scroll -->
+  <section class="reel" data-bg="#1c120c" data-fg="#fff4e8" data-dot="From scratch" aria-labelledby="rl">
+    <div class="reel__pin">
+      <div class="reel__frame"><video src="assets/video/sauce-splash.mp4" poster="assets/video/sauce-splash.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="reel__copy">
+        <p class="eyebrow">Section 06 · The kitchen</p>
+        <h2 class="mega" id="rl"><span class="l1">Made from scratch.</span><span class="l2"><em>Every single day.</em></span></h2>
+      </div>
     </div>
   </section>
 
   <!-- STORY -->
-  <section class="about" id="hikaye" data-stage="about" aria-labelledby="hk">
+  <section class="about" id="story" data-bg="#f6f1e7" data-fg="#1f1a15" data-dot="Story" aria-labelledby="st">
     <div class="about__pin">
-      <p class="eyebrow" id="hk">Hikâyemiz</p>
-      <p class="manifesto" data-words>Lokanta dediğin ferah olur. Güneş içeri dolar, tencere ocakta fokurdar ve tabağınıza ne koyduğumuzu her zaman bilirsiniz.</p>
+      <p class="eyebrow" id="st">Our story</p>
+      <p class="manifesto" data-words>A restaurant should feel like a deep breath. Sunlight on the table, a pot quietly bubbling, and you always know exactly what is on your plate.</p>
       <div class="day">
-        <div><b>07:30</b><span>Pazardan ilk kasalar</span></div>
-        <div><b>12:00</b><span>Tencerelerin kapağı açılır</span></div>
-        <div><b>23:00</b><span>Son demli çay</span></div>
+        <div><b>07:30</b><span>First crates from the market</span></div>
+        <div><b>12:00</b><span>The lids come off the pots</span></div>
+        <div><b>23:00</b><span>One last glass of tea</span></div>
       </div>
     </div>
   </section>
 
   <!-- MENU -->
-  <section class="menu" id="menu" data-stage="menu" aria-labelledby="mn">
+  <section class="menu" id="menu" data-bg="#efe5d5" data-fg="#1f1a15" data-dot="Menu" aria-labelledby="mn">
     <div class="card reveal">
-      <div class="menu__head">
-        <div>
-          <p class="eyebrow">Mevsim menüsü</p>
-          <h2 class="h2" id="mn">Menü</h2>
+      <div>
+        <div class="menu__head">
+          <p class="eyebrow">Seasonal menu</p>
+          <h2 class="h2" id="mn">The menu</h2>
+          <p class="body">The pots change every day; today's list is chalked on the board by the door. Portions are generous and made for sharing.</p>
         </div>
-        <p class="body">Tencere yemekleri her gün değişir; günün listesi kapıdaki kara tahtada. Porsiyonlarımız doyurucu, tabaklarımız paylaşmaya uygun.</p>
+        <div class="tabs" role="tablist" aria-label="Menu categories">
+          <button class="tab" role="tab" id="t-start" aria-controls="p-start" aria-selected="true">Starters</button>
+          <button class="tab" role="tab" id="t-main" aria-controls="p-main" aria-selected="false" tabindex="-1">Mains</button>
+          <button class="tab" role="tab" id="t-sweet" aria-controls="p-sweet" aria-selected="false" tabindex="-1">Desserts</button>
+          <button class="tab" role="tab" id="t-drink" aria-controls="p-drink" aria-selected="false" tabindex="-1">Drinks</button>
+        </div>
+        <div class="panel" id="p-start" role="tabpanel" aria-labelledby="t-start">
+          <div class="item" tabindex="0" data-img="lentil"><span class="th"><img src="assets/dishes/lentil.webp" alt="" loading="lazy"></span><h3>Red lentil soup <span class="badge">Vegetarian</span></h3><p>Chilli butter, feta, pumpkin seeds, a wedge of lemon.</p></div>
+          <div class="item" tabindex="0" data-img="soup"><span class="th"><img src="assets/dishes/soup.webp" alt="" loading="lazy"></span><h3>Roast tomato soup <span class="badge">Vegan</span></h3><p>Slow-roasted tomatoes, red pepper, fresh coriander.</p></div>
+          <div class="item" tabindex="0" data-img="hummus"><span class="th"><img src="assets/dishes/hummus.webp" alt="" loading="lazy"></span><h3>Hummus, almonds &amp; Aleppo pepper <span class="badge">Vegan</span></h3><p>Whipped with tahini, warm flatbread on the side.</p></div>
+          <div class="item" tabindex="0" data-img="dip"><span class="th"><img src="assets/dishes/dip.webp" alt="" loading="lazy"></span><h3>Smoky pepper ezme <span class="badge badge--hot">Spicy</span></h3><p>Charred peppers, walnuts, pomegranate molasses, black olives.</p></div>
+          <div class="item" tabindex="0" data-img="chickpea"><span class="th"><img src="assets/dishes/chickpea.webp" alt="" loading="lazy"></span><h3>Warm chickpea purée</h3><p>Cumin, lemon, good olive oil.</p></div>
+        </div>
+        <div class="panel" id="p-main" role="tabpanel" aria-labelledby="t-main" hidden>
+          <div class="item" tabindex="0" data-img="pumpkin"><span class="th"><img src="assets/dishes/pumpkin.webp" alt="" loading="lazy"></span><h3>Roast pumpkin, labneh &amp; walnuts <span class="badge">Vegetarian</span></h3><p>From the wood oven, finished with parsley and chilli oil.</p></div>
+          <div class="item" tabindex="0" data-img="squash"><span class="th"><img src="assets/dishes/squash.webp" alt="" loading="lazy"></span><h3>Butternut &amp; ginger velouté</h3><p>Pink peppercorns, pumpkin seeds, sourdough.</p></div>
+          <div class="item" tabindex="0"><span class="th">03</span><h3>Copper-pot white beans</h3><p>Slow-cooked with lamb, butter rice and house pickles.</p></div>
+          <div class="item" tabindex="0"><span class="th">04</span><h3>Eight-hour lamb shank</h3><p>In its own juices, charred vegetables, freekeh.</p></div>
+          <div class="item" tabindex="0"><span class="th">05</span><h3>Grilled sea bass</h3><p>Rocket, red onion, lemon and olive oil.</p></div>
+        </div>
+        <div class="panel" id="p-sweet" role="tabpanel" aria-labelledby="t-sweet" hidden>
+          <div class="item" tabindex="0" data-img="pudding"><span class="th"><img src="assets/dishes/pudding.webp" alt="" loading="lazy"></span><h3>Warm milk pudding</h3><p>Caramelised banana, cacao nibs, a pinch of sea salt.</p></div>
+          <div class="item" tabindex="0"><span class="th">02</span><h3>Baked quince</h3><p>Clotted cream and crushed pistachio.</p></div>
+          <div class="item" tabindex="0"><span class="th">03</span><h3>Semolina helva</h3><p>Served warm, with a scoop of ice cream.</p></div>
+        </div>
+        <div class="panel" id="p-drink" role="tabpanel" aria-labelledby="t-drink" hidden>
+          <div class="item" tabindex="0" data-img="coffee"><span class="th"><img src="assets/dishes/coffee.webp" alt="" loading="lazy"></span><h3>Turkish coffee</h3><p>Brewed on hot sand, with Turkish delight.</p></div>
+          <div class="item" tabindex="0"><span class="th">02</span><h3>Mint lemonade</h3><p>Pressed to order, lightly sweet.</p></div>
+          <div class="item" tabindex="0"><span class="th">03</span><h3>Ayran</h3><p>Salted yoghurt drink, frothy and cold.</p></div>
+          <div class="item" tabindex="0"><span class="th">04</span><h3>Brewed black tea</h3><p>In a tulip glass, as many as you like.</p></div>
+        </div>
+        <p class="menu__foot">Ask our team about allergens and children's portions.</p>
       </div>
-
-      <div class="tabs" role="tablist" aria-label="Menü kategorileri">
-        <button class="tab" role="tab" id="t-bas" aria-controls="p-bas" aria-selected="true">Başlangıçlar</button>
-        <button class="tab" role="tab" id="t-ana" aria-controls="p-ana" aria-selected="false" tabindex="-1">Ana yemekler</button>
-        <button class="tab" role="tab" id="t-tat" aria-controls="p-tat" aria-selected="false" tabindex="-1">Tatlılar</button>
-        <button class="tab" role="tab" id="t-ic" aria-controls="p-ic" aria-selected="false" tabindex="-1">İçecekler</button>
+      <div class="preview" aria-hidden="true">
+        <div class="preview__plate"><img src="assets/dishes/lentil.webp" alt="" width="900" height="900" loading="lazy"></div>
+        <p class="preview__cap">Red lentil soup</p>
       </div>
-
-      <div class="panel" id="p-bas" role="tabpanel" aria-labelledby="t-bas" tabindex="0">
-        <div class="dish"><span class="dish__n">01</span><h3>Mercimek çorbası <span class="badge">Vejetaryen</span></h3><p>Tereyağında pul biber, bir dilim limon, kıtır ekmek.</p></div>
-        <div class="dish"><span class="dish__n">02</span><h3>Gavurdağı salatası <span class="badge">Vegan</span></h3><p>İnce kıyılmış domates, ceviz, sumak ve ev yapımı nar ekşisi.</p></div>
-        <div class="dish"><span class="dish__n">03</span><h3>Nar ekşili köz patlıcan</h3><p>Süzme yoğurt, kavrulmuş ceviz, taze nane.</p></div>
-        <div class="dish"><span class="dish__n">04</span><h3>Haydari &amp; sıcak pide</h3><p>Dereotlu süzme yoğurt, taş fırından yeni çıkmış pide.</p></div>
-      </div>
-      <div class="panel" id="p-ana" role="tabpanel" aria-labelledby="t-ana" tabindex="0" hidden>
-        <div class="dish"><span class="dish__n">01</span><h3>Etli kuru fasulye</h3><p>Bakır tencerede; tereyağlı pirinç pilavı ve ev turşusuyla.</p></div>
-        <div class="dish"><span class="dish__n">02</span><h3>Kuzu incik</h3><p>Kendi suyunda sekiz saat, közlenmiş sebze, firik pilavı.</p></div>
-        <div class="dish"><span class="dish__n">03</span><h3>Limonlu levrek</h3><p>Izgarada; roka, kırmızı soğan ve limonlu zeytinyağı.</p></div>
-        <div class="dish"><span class="dish__n">04</span><h3>Soğan kebabı <span class="badge badge--hot">Acılı</span></h3><p>Antep usulü, nar ekşili sos ve lavaşla.</p></div>
-        <div class="dish"><span class="dish__n">05</span><h3>Zeytinyağlı enginar <span class="badge">Vegan</span></h3><p>Bezelye, havuç, dereotu ve bol limon.</p></div>
-        <div class="dish"><span class="dish__n">06</span><h3>Fırın tavuk</h3><p>Kekikli patates, sarımsaklı yoğurt.</p></div>
-      </div>
-      <div class="panel" id="p-tat" role="tabpanel" aria-labelledby="t-tat" tabindex="0" hidden>
-        <div class="dish"><span class="dish__n">01</span><h3>Fırın sütlaç</h3><p>Toprak kapta, üstü kızarmış, tarçınla.</p></div>
-        <div class="dish"><span class="dish__n">02</span><h3>Ayva tatlısı</h3><p>Kaymak ve Antep fıstığıyla.</p></div>
-        <div class="dish"><span class="dish__n">03</span><h3>Narlı muhallebi</h3><p>Gül suyu, taze nar taneleri.</p></div>
-        <div class="dish"><span class="dish__n">04</span><h3>İrmik helvası</h3><p>Sıcak servis, yanında bir top dondurma.</p></div>
-      </div>
-      <div class="panel" id="p-ic" role="tabpanel" aria-labelledby="t-ic" tabindex="0" hidden>
-        <div class="dish"><span class="dish__n">01</span><h3>Ev yapımı limonata</h3><p>Taze nane, az şeker.</p></div>
-        <div class="dish"><span class="dish__n">02</span><h3>Şalgam <span class="badge badge--hot">Acılı</span></h3><p>İsteğe göre acılı ya da acısız.</p></div>
-        <div class="dish"><span class="dish__n">03</span><h3>Ayran</h3><p>Köpüklü, bakır tasta.</p></div>
-        <div class="dish"><span class="dish__n">04</span><h3>Demleme çay</h3><p>İnce belli bardakta, tavşan kanı.</p></div>
-        <div class="dish"><span class="dish__n">05</span><h3>Türk kahvesi</h3><p>Yanında lokumla.</p></div>
-      </div>
-      <p class="menu__foot">Alerjen bilgisi ve çocuk porsiyonları için lütfen ekibimize sorun.</p>
     </div>
   </section>
 
   <!-- VISIT + RESERVATION -->
-  <section class="visit" id="ziyaret" data-stage="visit" aria-labelledby="zr">
+  <section class="visit" id="visit" data-bg="#f6f1e7" data-fg="#1f1a15" data-dot="Visit" aria-labelledby="vs">
     <div class="card reveal">
-      <p class="eyebrow">Rezervasyon &amp; ziyaret</p>
-      <h2 class="h2" id="zr">Masanız<br><em>güneşte hazır.</em></h2>
-      <p class="body">Öğle yemeğine rezervasyonsuz gelebilirsiniz. Akşamlar ve altı kişiyi aşan gruplar için yerinizi önceden ayırtmanızı öneririz.</p>
+      <p class="eyebrow">Reservations &amp; visit</p>
+      <h2 class="h2" id="vs">A seat in<br>the sun</h2>
+      <p class="body">Walk in for lunch, no booking needed. For dinner, and for groups of more than six, we recommend reserving ahead.</p>
       <dl class="info">
-        <div><dt>Adres</dt><dd>Moda, Kadıköy<br>İstanbul</dd></div>
-        <div><dt>Saatler</dt><dd>Salı–Pazar 12:00–23:00<br>Pazartesi kapalı</dd></div>
+        <div><dt>Address</dt><dd>Moda, Kadıköy<br>Istanbul</dd></div>
+        <div><dt>Hours</dt><dd>Tue–Sun 12:00–23:00<br>Closed Mondays</dd></div>
       </dl>
-      <form id="rez">
+      <form id="book">
         <div class="row">
-          <label class="field"><span>Tarih</span><input class="input" type="date" name="date" required></label>
-          <label class="field"><span>Saat</span><select class="input" name="time" required><option value="" disabled selected>Saat seçin</option></select></label>
+          <label class="field"><span>Date</span><input class="input" type="date" name="date" required></label>
+          <label class="field"><span>Time</span><select class="input" name="time" required><option value="" disabled selected>Pick a time</option></select></label>
         </div>
         <fieldset>
-          <legend>Kişi sayısı</legend>
+          <legend>Guests</legend>
           <div class="chips">
             <label class="chip"><input type="radio" name="guests" value="1"><span>1</span></label>
             <label class="chip"><input type="radio" name="guests" value="2" checked><span>2</span></label>
@@ -438,88 +580,226 @@ legend{margin-bottom:7px}
           </div>
         </fieldset>
         <div class="row">
-          <label class="field"><span>Adınız</span><input class="input" name="name" autocomplete="name" required></label>
-          <label class="field"><span>Telefon</span><input class="input" type="tel" name="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label class="field"><span>Name</span><input class="input" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Phone</span><input class="input" type="tel" name="tel" autocomplete="tel" inputmode="tel" required></label>
         </div>
-        <button class="btn btn--primary btn--block" type="submit">Masa ayırt
-          <span class="btn__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <button class="btn" type="submit">Reserve a table <span class="pill__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
         <p class="form-ok" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <div class="visit__stage" aria-hidden="true"><span class="visit__caption">Afiyet olsun.</span></div>
+    <div class="visit__art" aria-hidden="true"><video src="assets/video/pasta-pour.mp4" poster="assets/video/pasta-pour.jpg" muted loop playsinline preload="metadata"></video><span class="visit__cap">Afiyet olsun.</span></div>
   </section>
 </main>
 
-<footer class="foot" data-stage="visit">
+<footer class="foot">
   <div class="foot__grid">
-    <div><span class="wm">ferah<i>.</i></span><p>Moda'nın güneş alan köşesinde, mevsiminde ev yemekleri.</p></div>
-    <div><h4>Ziyaret</h4><ul><li>Moda, Kadıköy</li><li>İstanbul</li></ul></div>
-    <div><h4>Saatler</h4><ul><li>Salı–Pazar 12:00–23:00</li><li>Pazartesi kapalı</li></ul></div>
-    <div><h4>Takip edin</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Haritada aç</a></li><li><a href="#ziyaret">Rezervasyon</a></li></ul></div>
+    <div><span class="wm">ferah<i>.</i></span><p>Seasonal Anatolian cooking in a sunny corner of Moda.</p></div>
+    <div><h4>Visit</h4><ul><li>Moda, Kadıköy</li><li>Istanbul</li></ul></div>
+    <div><h4>Hours</h4><ul><li>Tue–Sun 12:00–23:00</li><li>Closed Mondays</li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Open in Maps</a></li><li><a href="#visit">Reservations</a></li></ul></div>
   </div>
   <div class="giant" aria-hidden="true">ferah<i>.</i></div>
-  <div class="foot__base"><span>© <span data-year>2026</span> Ferah Lokanta</span><a href="#top">Yukarı dön ↑</a></div>
+  <div class="foot__base"><span>© <span data-year>2026</span> Ferah</span><span class="status" data-status><i></i><span>Tue–Sun 12:00–23:00</span></span><a href="#top">Back to top ↑</a></div>
 </footer>
 
 <div class="grain" aria-hidden="true"></div>
 
-<!-- UI (works without WebGL) -->
+<!-- UI + scroll choreography (works without WebGL) -->
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   // page reveal: the 3D module calls ferahReady() once models are in; this is the fallback
   let isReady = false;
   window.ferahReady = () => { if (isReady) return; isReady = true; document.body.classList.add('is-ready'); };
-  window.ferahProgress = (p) => { const b = $('.loader__bar i'); if (b) b.style.setProperty('--p', Math.max(.05, Math.min(1, p)).toFixed(3)); };
-  setTimeout(window.ferahReady, 3600);
-
-  // nav
-  const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  window.ferahProgress = (p) => { const b = $('.loader__bar i'); if (b) b.style.setProperty('--p', clamp(p, .05, 1).toFixed(3)); };
+  setTimeout(window.ferahReady, 4000);
 
   // mobile sheet
   const burger = $('.burger'), sheet = $('#sheet');
   const setSheet = (open) => {
-    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     sheet.classList.toggle('is-open', open); sheet.setAttribute('aria-hidden', !open);
-    document.documentElement.style.overflow = open ? 'hidden' : '';
+    root.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => setSheet(burger.getAttribute('aria-expanded') !== 'true'));
   $$('a', sheet).forEach(a => a.addEventListener('click', () => setSheet(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setSheet(false); });
   addEventListener('resize', () => { if (innerWidth > 1080) setSheet(false); });
 
-  // scroll reveals
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  // reveals
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   $$('.reveal').forEach(el => io.observe(el));
 
-  // manifesto: words light up as you read
+  // section dots
+  const dotSecs = $$('[data-dot]'), dots = $('.dots');
+  dotSecs.forEach((s, i) => {
+    if (!s.id) s.id = 'sec-' + i;
+    const a = document.createElement('a'); a.href = '#' + s.id;
+    a.innerHTML = `<span>${s.dataset.dot}</span>`; a.setAttribute('aria-label', s.dataset.dot);
+    dots.append(a);
+  });
+  const dotEls = $$('a', dots);
+
+  // manifesto words
   const m = $('[data-words]');
+  let words = [];
   if (m) {
-    const words = m.textContent.trim().split(/\s+/);
-    m.textContent = '';
-    words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; m.append(s); if (i < words.length - 1) m.append(' '); });
-    const ws = $$('.w', m), sec = m.closest('.about');
-    const upd = () => {
-      if (reduce.matches) { ws.forEach(w => w.classList.add('on')); return; }
-      const r = sec.getBoundingClientRect();
-      const p = (innerHeight * .55 - r.top) / (r.height - innerHeight * .45);
-      const n = Math.round(Math.max(0, Math.min(1, p)) * ws.length * 1.1);
-      ws.forEach((w, i) => w.classList.toggle('on', i < n));
-    };
-    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    const ws = m.textContent.trim().split(/\s+/); m.textContent = '';
+    ws.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; m.append(s); if (i < ws.length - 1) m.append(' '); });
+    words = $$('.w', m);
   }
 
-  // menu tabs
+  // colour of the page: every section with data-bg blends in as it arrives
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const rgb = c => `rgb(${c.map(v => Math.round(v)).join(',')})`;
+  const colSecs = $$('[data-bg]').map(el => ({ el, bg: hex(el.dataset.bg), fg: hex(el.dataset.fg) }));
+
+  const hero = $('.hero'), heroA = $('.hero__a'), heroB = $('.hero__b');
+  const reel = $('.reel');
+  const scrubs = $$('.scrub').map(el => {
+    const cv = el.querySelector('canvas');
+    return { el, sec: el.closest('section'), dir: el.dataset.dir, n: +el.dataset.frames, cv, ctx: cv.getContext('2d'), frames: [], shown: -1, loaded: false };
+  });
+  const okImg = (im) => im && im.complete && im.naturalWidth;
+  const loadFrames = (sc) => {
+    if (sc.loaded) return; sc.loaded = true;
+    for (let i = 0; i < sc.n; i++) { const im = new Image(); im.decoding = 'async'; im.onload = req; im.src = 'assets/' + sc.dir + '/f' + String(i + 1).padStart(3, '0') + '.webp'; sc.frames[i] = im; }
+  };
+  const drawScrub = (sc, f) => {
+    let i = Math.round(clamp(f) * (sc.n - 1));
+    while (i > 0 && !okImg(sc.frames[i])) i--;
+    if (i === sc.shown || !okImg(sc.frames[i])) return;
+    sc.ctx.drawImage(sc.frames[i], 0, 0, sc.cv.width, sc.cv.height); sc.shown = i;
+  };
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const sc = scrubs.find(x => x.sec === e.target); if (sc) loadFrames(sc); } }), { rootMargin: '150% 0px' });
+  scrubs.forEach(sc => sio.observe(sc.sec));
+  const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce.matches) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .05 });
+  $$('video').forEach(vd => vio.observe(vd));
+  const dishSecs = $$('.dish-sec');
+  const meze = $('.meze'), rps = $$('.rp');
+  const about = $('.about');
+  const themeMeta = $('meta[name="theme-color"]');
+
+  function tick() {
+    const vh = innerHeight, vw = innerWidth, rm = reduce.matches;
+
+    // background + foreground colour
+    let bg = colSecs[0].bg, fg = colSecs[0].fg;
+    for (let i = 1; i < colSecs.length; i++) {
+      const top = colSecs[i].el.getBoundingClientRect().top;
+      const f = sstep(vh * .8, vh * .25, top);
+      if (f <= 0) break;
+      bg = mix(bg, colSecs[i].bg, f); fg = mix(fg, colSecs[i].fg, f);
+    }
+    root.style.setProperty('--bgc', rgb(bg)); root.style.setProperty('--fgc', rgb(fg));
+    themeMeta.content = rgb(bg);
+
+    // hero: the clip drifts up a little as you leave
+    hero.style.setProperty('--hs', clamp(scrollY / vh).toFixed(3));
+
+    // dish sections
+    for (const s of dishSecs) {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
+      const inn = rm ? 1 : clamp(1 - r.top / vh);
+      const pin = clamp(-r.top / (r.height - vh));
+      const out = clamp((-r.top - (r.height - vh)) / vh);
+      s.style.setProperty('--e', easeOut(inn).toFixed(4));
+      s.style.setProperty('--pin', (rm ? 0 : pin).toFixed(4));
+      s.style.setProperty('--out', (rm ? 0 : out).toFixed(4));
+      s.classList.toggle('is-in', inn > .55);
+    }
+
+    // footage follows the scroll
+    for (const sc of scrubs) {
+      const r = sc.sec.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 1.5) continue;
+      const f = (rm ? .6 : clamp((1 - r.top / vh) * .18 + clamp(-r.top / (r.height - vh)) * .9));
+      drawScrub(sc, f);
+    }
+
+    // reel: the footage opens up to full bleed
+    if (reel) {
+      const r = reel.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        const inn = clamp(1 - r.top / vh), pin = clamp(-r.top / (r.height - vh));
+        const g = rm ? 1 : easeInOut(clamp(inn * .55 + pin * .9));
+        reel.style.setProperty('--g', g.toFixed(4));
+        reel.style.setProperty('--tx', (rm ? 1 : sstep(.45, .85, g)).toFixed(4));
+      }
+    }
+
+    // meze ring: plates fly in from off-screen and gather around the copy
+    const mr = meze.getBoundingClientRect();
+    if (mr.bottom > -50 && mr.top < vh + 50) {
+      const enter = rm ? 1 : clamp(1 - mr.top / vh);
+      const pin = rm ? 0 : clamp(-mr.top / (mr.height - vh));
+      const small = vw < 760;
+      const size = small ? Math.min(vw * .25, vh * .13) : Math.min(vw * .15, vh * .25);
+      const Rx = small ? vw * .37 : Math.min(vw * .36, vh * .66), Ry = small ? vh * .41 : vh * .34;
+      meze.style.setProperty('--rs', size.toFixed(1) + 'px');
+      rps.forEach((el, i) => {
+        const q = easeInOut(clamp(enter * 1.5 - .15 - i * .07));
+        const th = (i / rps.length) * Math.PI * 2 + Math.PI / 6 + pin * (small ? .25 : 1.1);
+        const side = i < 3 ? -1 : 1, col = i % 3 - 1;
+        const fx = small ? col * vw * .3 + pin * side * vw * .04 : Math.cos(th) * Rx;
+        const fy = small ? side * (vh * .3 + (col === 0 ? vh * .05 : 0)) : Math.sin(th) * Ry;
+        const sx = Math.cos(th - 1) * vw * 1.1, sy = Math.sin(th - 1) * vh * 1.1;
+        const x = sx + (fx - sx) * q, y = sy + (fy - sy) * q;
+        const rot = (1 - q) * -260 + pin * 140 + i * 40;
+        el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${(.6 + .4 * q).toFixed(3)})`;
+      });
+    }
+
+    // manifesto
+    if (words.length) {
+      if (rm) words.forEach(w => w.classList.add('on'));
+      else {
+        const r = about.getBoundingClientRect();
+        const p = (vh * .55 - r.top) / (r.height - vh * .45);
+        const n = Math.round(clamp(p) * words.length * 1.1);
+        words.forEach((w, i) => w.classList.toggle('on', i < n));
+      }
+    }
+
+
+    // active dot
+    let on = 0;
+    dotSecs.forEach((s, i) => { if (s.getBoundingClientRect().top <= vh * .5) on = i; });
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === on));
+  }
+  let queued = false;
+  const req = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  tick();
+
+  // menu tabs + plate preview
   const tabs = $$('[role="tab"]');
+  const prevImg = $('.preview__plate img'), prevCap = $('.preview__cap');
+  let shown = 'lentil';
+  const preview = (item) => {
+    if (!item) return;
+    $$('.item.is-on').forEach(i => i.classList.remove('is-on')); item.classList.add('is-on');
+    const k = item.dataset.img;
+    prevCap.textContent = item.querySelector('h3').firstChild.textContent.trim();
+    if (!k || k === shown) return;
+    shown = k; prevImg.src = `assets/dishes/${k}.webp`;
+    prevImg.classList.remove('swap'); void prevImg.offsetWidth; prevImg.classList.add('swap');
+  };
+  $$('.item').forEach(it => { it.addEventListener('mouseenter', () => preview(it)); it.addEventListener('focus', () => preview(it)); });
   const select = (i) => tabs.forEach((t, j) => {
-    const on = i === j;
-    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    const on = i === j, p = document.getElementById(t.getAttribute('aria-controls'));
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+    if (on) preview(p.querySelector('.item[data-img]'));
   });
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
@@ -529,24 +809,49 @@ legend{margin-bottom:7px}
       e.preventDefault(); const j = (i + d + tabs.length) % tabs.length; select(j); tabs[j].focus();
     });
   });
+  preview($('.item[data-img]'));
 
-  // open / closed status (Istanbul time; Tue–Sun 12:00–23:00)
+  // open / closed (Istanbul time; Tue–Sun 12:00–23:00)
   const status = () => {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
     const g = (t) => parts.find(p => p.type === t)?.value;
     const wd = g('weekday'), mins = (+g('hour') % 24) * 60 + +g('minute');
     const open = wd !== 'Mon' && mins >= 720 && mins < 1380;
     let txt;
-    if (open) txt = 'Şu an açığız · 23:00’e kadar';
-    else if (wd === 'Mon') txt = 'Bugün kapalıyız · Salı 12:00';
-    else if (mins < 720) txt = 'Bugün 12:00’de açıyoruz';
-    else txt = wd === 'Sun' ? 'Kapalıyız · Salı 12:00' : 'Kapalıyız · Yarın 12:00';
+    if (open) txt = 'Open now · until 23:00';
+    else if (wd === 'Mon') txt = 'Closed today · back Tue 12:00';
+    else if (mins < 720) txt = 'Opens today at 12:00';
+    else txt = wd === 'Sun' ? 'Closed · back Tue 12:00' : 'Closed · opens tomorrow 12:00';
     $$('[data-status]').forEach(s => { s.classList.toggle('is-open', open); s.lastElementChild.textContent = txt; });
   };
   status(); setInterval(status, 60000);
 
-  // reservation form (front-end only: connect it to your booking system)
-  const form = $('#rez');
+  // calmer mouse-wheel scrolling: each notch moves less and glides to a stop,
+  // so the pinned scenes play out slowly. Touch, keys and links scroll natively.
+  if (!reduce.matches && !matchMedia('(pointer: coarse)').matches) {
+    const SPEED = .6, EASE = .085;
+    let target = 0, cur = 0, last = -1, gliding = false, prev = 0;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    const glide = (now) => {
+      if (Math.abs(scrollY - last) > 2) { gliding = false; return; } // scrollbar or keys took over
+      const dt = Math.min(.25, (now - prev) / 1000 || 1 / 60); prev = now;
+      cur += (target - cur) * (1 - Math.pow(1 - EASE, dt * 60)); // same feel at any frame rate
+      if (Math.abs(target - cur) < .5) cur = target;
+      scrollTo(0, cur); last = scrollY;
+      if (cur !== target) requestAnimationFrame(glide); else gliding = false;
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || root.style.overflow === 'hidden') return;
+      e.preventDefault();
+      if (!gliding) { target = cur = last = scrollY; }
+      const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      target = Math.max(0, Math.min(maxY(), target + d * SPEED));
+      if (!gliding) { gliding = true; prev = performance.now(); requestAnimationFrame(glide); }
+    }, { passive: false });
+  }
+
+  // reservation form (front end only: connect it to your booking system)
+  const form = $('#book');
   if (form) {
     const time = form.elements.time;
     for (let mm = 12 * 60; mm <= 22 * 60; mm += 30) {
@@ -558,15 +863,16 @@ legend{margin-bottom:7px}
     date.min = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
     date.addEventListener('input', () => {
       const d = new Date(date.value + 'T12:00');
-      date.setCustomValidity(date.value && d.getDay() === 1 ? 'Pazartesi kapalıyız, lütfen başka bir gün seçin.' : '');
+      date.setCustomValidity(date.value && d.getDay() === 1 ? 'We are closed on Mondays. Please pick another day.' : '');
     });
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const f = new FormData(form);
-      const day = new Date(f.get('date') + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const day = new Date(f.get('date') + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
       const name = String(f.get('name')).trim().split(/\s+/)[0];
-      form.querySelector('.form-ok').textContent = `Teşekkürler ${name}! ${day}, saat ${f.get('time')} için ${f.get('guests')} kişilik masa talebinizi aldık. Onay için kısa süre içinde sizi arayacağız.`;
+      const g = f.get('guests');
+      form.querySelector('.form-ok').textContent = `Thank you, ${name}! We have your request for ${g} ${g === '1' ? 'guest' : 'guests'} on ${day} at ${f.get('time')}. We will call you shortly to confirm.`;
       form.classList.add('is-sent');
     });
   }
@@ -574,7 +880,7 @@ legend{margin-bottom:7px}
 })();
 </script>
 
-<!-- 3D: real scanned ingredients that hover, dance through the chapters and land on the table -->
+<!-- 3D: scanned ingredients waltz around the title, then dive into the plate -->
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -583,9 +889,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const canvas = document.getElementById('stage');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeIO = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-const easeOutBack = (t) => { const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const easeOutBack = (t) => { const c = 1.5; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const bounce = (t) => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; };
 const ready = () => window.ferahReady && window.ferahReady();
 
 let renderer;
@@ -595,347 +904,326 @@ try {
 renderer.setClearColor(0x000000, 0);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.0;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.VSMShadowMap;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-scene.environmentIntensity = .9;
-scene.fog = new THREE.Fog(0xffffff, 1.3, 6.2);
-scene.fog.color.setRGB(248 / 255, 244 / 255, 236 / 255, THREE.LinearSRGBColorSpace); // fog mixes in output space: match the page bg
+scene.environmentIntensity = .95;
+scene.add(new THREE.HemisphereLight(0xfff9ee, 0xe2cfb0, .7));
+const sun = new THREE.DirectionalLight(0xfff0da, 2.2);
+sun.position.set(-1.2, 2.4, 1.6);
+scene.add(sun);
 
-// daylight: a warm sun through the window + bright sky fill
-scene.add(new THREE.HemisphereLight(0xfff9ee, 0xeadcc4, .65));
-const sun = new THREE.DirectionalLight(0xfff0da, 2.3);
-sun.position.set(-1.5, 3.2, 1.9);
-sun.target.position.set(.15, 0, 0);
-sun.castShadow = true;
-const small = innerWidth < 760;
-sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
-Object.assign(sun.shadow.camera, { left: -1.7, right: 1.7, top: 1.7, bottom: -1.7, near: .5, far: 9 });
-sun.shadow.radius = small ? 8 : 14;
-sun.shadow.blurSamples = 20;
-sun.shadow.bias = -.0003;
-scene.add(sun, sun.target);
-
-// the "table" is the page itself: an invisible plane that only shows shadows
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ color: 0x5b3f22, opacity: .2 }));
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
-
-// soft contact shadow under each object (grows and fades as it lifts)
-const blobTex = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
-})();
-const blobGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-
-// camera (+ an untouched copy used for layout, so mouse parallax stays real 3D parallax)
-const camera = new THREE.PerspectiveCamera(28, 1, .02, 40);
-const baseCam = new THREE.PerspectiveCamera(28, 1, .02, 40);
-const camBase = new THREE.Vector3(), camTarget = new THREE.Vector3();
-let mobile = false;
-
-const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-const groundAt = (nx, ny, out) => { ray.setFromCamera({ x: nx, y: ny }, baseCam); return ray.ray.intersectPlane(groundPlane, out) || out.set(0, 0, 0); };
-const screenAt = (nx, ny, d, out) => {
-  const h = Math.tan(THREE.MathUtils.degToRad(baseCam.fov / 2)) * d;
-  return out.set(nx * h * baseCam.aspect, ny * h, -d).applyMatrix4(baseCam.matrixWorld);
-};
-
-/* ---------- choreography ----------
-   REST: still life on the table, offsets in metres from an anchor + euler.
-   Float tables: [ndcX, ndcY, distance from camera (m), rx, ry, rz, spin rad/s, scale]. */
-const REST = {
-  pot:   [-.06, -.14,  0,  .6, 0],
-  pom1:  [ .15,  .0,  .15, 1.0, .1],
-  pom2:  [ .26, -.12, -.1, 2.4, .2],
-  lem1:  [ .06,  .15,  0,  .7, 1.5708],
-  lem2:  [-.22,  .10,  0, -.5, 1.5708],
-  lime:  [ .25,  .13, .3,  0, 1.3],
-  onion: [-.27, -.04,  0,  .3, 0],
-  spoon: [-.06,  .25,  0,  .95, 0],
-};
-const D = {
-  nar: {
-    pom1: [.40, .02, .54, .35, .4, .1, .22], pom2: [.86, .62, 1.35, -.3, 1.2, .2, .35],
-    pot: [.82, -.6, 2.15, .25, .5, -.12, .1], lem1: [.14, .66, 1.45, .4, .3, 1.2, .3],
-    lem2: [1.0, -.04, .98, -.2, .9, 1.6, .26], lime: [.2, -.62, 1.05, .5, .2, .9, .38],
-    onion: [-.26, .84, 1.95, .2, .6, -.2, .25], spoon: [.62, -.86, .92, .9, .5, .35, .16],
-  },
-  limon: {
-    lem1: [-.40, 0, .42, .25, .6, 1.25, .2], lem2: [-.88, .6, 1.2, -.2, 1.3, 1.5, .3],
-    lime: [-.12, -.62, .9, .4, .3, .7, .35], pom1: [-.84, -.56, 1.45, .3, 2.0, .1, .25],
-    pom2: [-.16, .72, 1.9, -.2, .4, .1, .28], pot: [-1.02, .06, 2.4, .2, 1.5, .1, .1],
-    onion: [.26, .82, 1.75, .3, .1, .2, .3], spoon: [-.6, -.9, 1.0, .8, -.6, -.3, .18],
-  },
-  bakir: {
-    pot: [.40, -.06, 1.2, .3, .5, 0, .14], onion: [.8, -.56, .76, .15, .3, .1, .3],
-    pom1: [.94, .5, 1.1, .3, .9, .1, .3], pom2: [.1, .72, 1.6, .2, 2.0, .2, .25],
-    lem1: [.12, -.66, 1.0, .3, .2, 1.4, .3], lem2: [.68, .84, 1.9, -.3, .5, 1.5, .3],
-    lime: [1.02, .04, .9, .4, 1.0, .5, .35], spoon: [.32, .5, .86, -.5, .8, .6, .2],
-  },
-  about: {
-    pom1: [-.82, .56, 1.1, .3, .5, .1, .3], pom2: [.86, -.6, 1.25, -.2, 1.4, .1, .3],
-    pot: [.9, .62, 2.4, .25, .9, .1, .12], lem1: [-.88, -.6, .95, .3, .4, 1.3, .3],
-    lem2: [.8, .06, 1.6, -.2, 1.0, 1.5, .3], lime: [-.58, .9, 1.4, .4, .2, .8, .35],
-    onion: [-.96, .02, 1.55, .2, .5, .1, .3], spoon: [.52, -.92, 1.0, .8, -.3, .3, .2],
-  },
-  menu: {
-    pom1: [.92, .52, 1.25, .3, 1.1, .1, .3], pom2: [-.92, -.46, 1.15, -.2, .4, .2, .3],
-    pot: [-.92, .56, 2.4, .25, .3, .1, .1], lem1: [.9, -.52, 1.0, .3, .9, 1.3, .3],
-    lem2: [-.78, .96, 1.7, -.2, .2, 1.5, .3], lime: [.97, 0, 1.6, .4, .6, .8, .35],
-    onion: [-.97, .08, 1.6, .2, .9, .1, .3], spoon: [.74, .96, 1.2, .8, .4, .3, .2],
-  },
-};
-const M = { // portrait phones: the featured object sits in the top half, copy below
-  nar: {
-    pom1: [0, .44, .62, .35, .4, .1, .22], pom2: [.78, .82, 1.5, -.3, 1.2, .2, .35],
-    pot: [-.8, .78, 2.3, .25, .5, -.1, .1], lem1: [-.72, .3, 1.2, .4, .3, 1.2, .3],
-    lem2: [.8, .22, 1.15, -.2, .9, 1.6, .26], lime: [.55, .02, 1.1, .5, .2, .9, .38],
-    onion: [-.3, .92, 2.0, .2, .6, -.2, .25], spoon: [-.7, -.02, 1.05, .9, .5, .35, .16],
-  },
-  limon: {
-    lem1: [0, .44, .5, .25, .6, 1.25, .2], lem2: [-.78, .8, 1.3, -.2, 1.3, 1.5, .3],
-    lime: [.72, .2, 1.0, .4, .3, .7, .35], pom1: [-.76, .22, 1.3, .3, 2.0, .1, .25],
-    pom2: [.7, .84, 1.8, -.2, .4, .1, .28], pot: [.95, -.02, 2.6, .2, 1.5, .1, .1],
-    onion: [-.2, .94, 1.9, .3, .1, .2, .3], spoon: [-.82, -.02, 1.1, .8, -.6, -.3, .18],
-  },
-  bakir: {
-    pot: [0, .42, 1.5, .3, .5, 0, .14], onion: [.72, .12, .95, .15, .3, .1, .3],
-    pom1: [-.75, .16, 1.15, .3, .9, .1, .3], pom2: [.75, .86, 1.7, .2, 2.0, .2, .25],
-    lem1: [-.7, .84, 1.5, .3, .2, 1.4, .3], lem2: [.95, -.06, 1.9, -.3, .5, 1.5, .3],
-    lime: [-.92, -.06, 1.3, .4, 1.0, .5, .35], spoon: [.1, .92, 1.3, -.5, .8, .6, .2],
-  },
-  edge: {
-    pom1: [-.92, .86, 1.5, .3, .5, .1, .3], pom2: [.95, -.88, 1.5, -.2, 1.4, .1, .3],
-    pot: [.98, .9, 2.6, .25, .9, .1, .12], lem1: [-.98, -.86, 1.2, .3, .4, 1.3, .3],
-    lem2: [1.0, .2, 1.8, -.2, 1.0, 1.5, .3], lime: [-1.0, .1, 1.6, .4, .2, .8, .35],
-    onion: [-.45, 1.02, 2.0, .2, .5, .1, .3], spoon: [.55, 1.04, 1.6, .8, -.3, .3, .2],
-  },
-  edge2: {
-    pom1: [.95, .8, 1.5, .3, 1.1, .1, .3], pom2: [-.95, -.82, 1.4, -.2, .4, .2, .3],
-    pot: [-.98, .92, 2.6, .25, .3, .1, .1], lem1: [.98, -.9, 1.2, .3, .9, 1.3, .3],
-    lem2: [-1.0, .18, 1.8, -.2, .2, 1.5, .3], lime: [1.0, .05, 1.6, .4, .6, .8, .35],
-    onion: [.42, 1.02, 2.0, .2, .9, .1, .3], spoon: [-.5, 1.04, 1.6, .8, .4, .3, .2],
-  },
-};
-// chapters: the featured ingredient comes close, everything else steps back into the light haze
-const FEAT = { nar: 'pom1', limon: 'lem1', bakir: 'pot' };
-for (const T of [D, M]) for (const k in FEAT) for (const id in T[k]) if (id !== FEAT[k]) T[k][id][2] *= 1.45;
-const STAGES = {
-  hero:  { rest: true, anchor: [.42, -.2], anchorM: [0, -.62], scale: .7, scaleM: .5, hover: .035, bob: .009, spin: { pom1: .12, pom2: .1, lime: .14, onion: .1 } },
-  nar:   { f: D.nar, fm: M.nar, bob: .016 },
-  limon: { f: D.limon, fm: M.limon, bob: .016 },
-  bakir: { f: D.bakir, fm: M.bakir, bob: .016 },
-  about: { f: D.about, fm: M.edge, bob: .02 },
-  menu:  { f: D.menu, fm: M.edge2, bob: .02 },
-  visit: { rest: true, anchor: [.46, -.16], scale: .74, hover: 0, bob: 0, spin: {}, fm: M.edge },
-};
-
-/* ---------- scene objects ---------- */
-const objs = [
-  { id: 'pot', src: 'pot', k: 1 }, { id: 'pom1', src: 'pom', k: 1 }, { id: 'pom2', src: 'pom', k: .9, tint: .88 },
-  { id: 'lem1', src: 'lemon', k: 1 }, { id: 'lem2', src: 'lemon', k: .94, tint: .96 }, { id: 'lime', src: 'lime', k: 1 },
-  { id: 'onion', src: 'onion', k: 1 }, { id: 'spoon', src: 'spoon', k: 1 },
-].map((o, i) => Object.assign(o, {
-  g: new THREE.Group(), seed: i * 1.7 + .3, stg: [0, .15, .3, .45, .6, .75, .9, 1][i], delay: [0, .1, .2, .3, .35, .45, .5, .6][i],
-  phase: 0, kick: -1, lastKick: -9, ready: false, init: false, t0: null, lift: 0, radius: .05,
-  A: { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1, bob: 0, spin: 0 },
-  B: { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1, bob: 0, spin: 0 },
-  cur: { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1 },
-  blob: new THREE.Mesh(blobGeo, new THREE.MeshBasicMaterial({ map: blobTex, color: 0x3a2614, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })),
-}));
-
-const _e = new THREE.Euler(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _p = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
-function target(key, o, out) {
-  const st = STAGES[key];
-  if (st.rest && !(mobile && st.fm)) {
-    const r = REST[o.id], sc = (mobile ? (st.scaleM ?? st.scale) : st.scale) * o.k, a = st._anchor;
-    out.q.setFromEuler(_e.set(r[2], r[3], r[4]));
-    out.p.set(a.x + r[0] * sc / o.k, o.lift * sc + st.hover, a.z + r[1] * sc / o.k);
-    out.s = sc; out.bob = st.bob; out.spin = st.spin[o.id] || 0;
-  } else {
-    const f = (mobile ? st.fm : st.f)[o.id];
-    screenAt(f[0], f[1], f[2], out.p);
-    out.q.setFromEuler(_e.set(f[3], f[4], f[5]));
-    out.s = (f[7] || 1) * o.k * (mobile ? .92 : 1); out.bob = st.bob; out.spin = f[6];
-  }
-  if (out.spin) out.q.premultiply(_q.setFromAxisAngle(Y, o.phase));
-  return out;
-}
-
-/* ---------- layout + scroll mapping ---------- */
-const secs = [...document.querySelectorAll('[data-stage]')];
-let marks = [];
-function measure() {
-  const y0 = scrollY;
-  marks = secs.map(s => { const r = s.getBoundingClientRect(); return { top: r.top + y0, h: Math.max(1, r.height), key: s.dataset.stage }; });
-}
-function stageNow() {
-  const y = scrollY + innerHeight * .5;
-  let i = 0;
-  while (i < marks.length - 1 && y >= marks[i + 1].top) i++;
-  const a = marks[i], b = marks[Math.min(i + 1, marks.length - 1)];
-  return { a: a.key, b: b.key, f: clamp(((y - a.top) / a.h - .55) / .45) };
-}
+const camera = new THREE.PerspectiveCamera(30, 1, .02, 30);
+const DIST = 1.6;
+let mobile = false, halfH = 1, halfW = 1;
 function layout() {
   const W = innerWidth, H = innerHeight;
   mobile = W < 760 || W / H < .8;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.75 : 2));
   renderer.setSize(W, H, false);
-  const fov = mobile ? 34 : 28;
-  for (const c of [camera, baseCam]) { c.fov = fov; c.aspect = W / H; c.updateProjectionMatrix(); }
-  camBase.set(0, mobile ? .46 : .42, mobile ? 1.42 : 1.25);
-  camTarget.set(0, mobile ? .1 : .06, 0);
-  baseCam.position.copy(camBase); baseCam.lookAt(camTarget); baseCam.updateMatrixWorld();
-  for (const st of Object.values(STAGES)) if (st.rest) st._anchor = groundAt(...(mobile && st.anchorM ? st.anchorM : st.anchor), new THREE.Vector3());
-  measure();
+  camera.fov = mobile ? 38 : 30; camera.aspect = W / H; camera.updateProjectionMatrix();
+  halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * DIST; halfW = halfH * camera.aspect;
 }
 layout();
 addEventListener('resize', layout);
-new ResizeObserver(measure).observe(document.body);
-document.fonts?.ready.then(measure);
 
-/* ---------- loading (Poly Haven CC0 scans; the glTF's relative paths are remapped to their CDN) ---------- */
+/* ---------- loading: Poly Haven CC0 scans; the glTF's relative paths are remapped to their CDN ---------- */
 const PH = 'https://dl.polyhaven.org/file/ph-assets/Models/';
-const SRC = {
-  pom:   ['food_pomegranate_01', '8k', ['diff', 'nor_gl', 'rough']],
-  pot:   ['brass_pot_01', '8k', ['diff', 'nor_gl', 'arm']],
-  lemon: ['lemon', '4k', ['diff', 'nor_gl', 'arm']],
-  lime:  ['food_lime_01', '8k', ['diff', 'nor_gl', 'rough']],
-  onion: ['yellow_onion', '8k', ['diff', 'nor_gl', 'arm']],
-  spoon: ['wooden_spoon', '4k', ['diff', 'nor_gl', 'arm']],
-};
-const FILES = {};
-for (const [id, res, maps] of Object.values(SRC)) {
-  FILES[`/${id}.bin`] = `${PH}gltf/${res}/${id}/${id}.bin`;
-  for (const m of maps) FILES[`/textures/${id}_${m}_1k.jpg`] = `${PH}jpg/1k/${id}/${id}_${m}_1k.jpg`;
-}
+const BIN_RES = { lemon: '4k', wooden_spoon: '4k' }; // every other .bin lives in the 8k folder
 const manager = new THREE.LoadingManager();
-manager.setURLModifier(url => { for (const k in FILES) if (url.endsWith(k)) return FILES[k]; return url; });
-manager.onProgress = (_, loaded, total) => window.ferahProgress && window.ferahProgress(loaded / Math.max(total, 30));
+manager.setURLModifier(url => {
+  let m = url.match(/\/([a-z0-9_]+)\.bin$/);
+  if (m) return `${PH}gltf/${BIN_RES[m[1]] || '8k'}/${m[1]}/${m[1]}.bin`;
+  m = url.match(/\/textures\/(([a-z0-9_]+?)_(diff|nor_gl|arm|rough|ao|metal|spec)_1k\.(jpg|png))$/);
+  if (m) return `${PH}jpg/1k/${m[2]}/${m[1]}`;
+  return url;
+});
+let heroPhase = true;
+manager.onProgress = (_, loaded, total) => { if (heroPhase && window.ferahProgress) window.ferahProgress(loaded / Math.max(total, 30)); };
 const loader = new GLTFLoader(manager);
 const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-const restEuler = new THREE.Euler(), restM = new THREE.Matrix4();
-const owner = new WeakMap(); // mesh -> ingredient
+const cache = {};
+const load = (id) => cache[id] || (cache[id] = new Promise((res, rej) => loader.load(`${PH}gltf/1k/${id}/${id}_1k.gltf`, g => {
+  g.scene.traverse(m => { if (m.isMesh) { m.frustumCulled = false; for (const t of ['map', 'normalMap', 'roughnessMap']) if (m.material[t]) m.material[t].anisotropy = aniso; } });
+  res(g.scene);
+}, undefined, rej)));
+// wrap a model so its pivot is its centre ('center') or the middle of its base ('bottom'); sizes stay in real metres
+function wrap(obj, pivot = 'center') {
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const g = new THREE.Group();
+  obj.position.sub(c); if (pivot === 'bottom') obj.position.y += s.y / 2;
+  g.add(obj); g.userData.size = s; g.userData.max = Math.max(s.x, s.y, s.z);
+  return g;
+}
+const tint = (obj, k) => obj.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.multiplyScalar(k); } });
 
-function setup(key, root) {
-  root.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(root), center = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
-  const verts = [], v = new THREE.Vector3();
-  root.traverse(m => {
+// soft contact shadow
+const blobTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.45, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+})();
+const blob = (size, opacity = .45) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, color: 0x2a1708, transparent: true, opacity, depthWrite: false, toneMapped: false }));
+  m.scale.set(size, 1, size); m.position.y = .0015; m.renderOrder = -1; return m;
+};
+
+/* ======================= HERO: the ballet lands in a carved bowl ======================= */
+// rest pose inside the bowl, in the bowl's own metres: [x, z, rx, ry, rz]
+const NEST = {
+  pom1: [-.032, .03, .15, 1.0, .1], pom2: [.05, -.028, 2.4, .2, 0],
+  lem1: [.05, .052, 0, .7, 1.5708], lem2: [-.055, -.05, 0, -.5, 1.5708],
+  lime: [.002, -.078, .3, 0, 1.3], onion: [-.084, .03, .3, .3, 0],
+  spoon: [.03, .2, 0, .15, 0],
+};
+const dancers = [
+  { id: 'pom1', src: 'food_pomegranate_01', size: .15 }, { id: 'lem1', src: 'lemon', size: .13 },
+  { id: 'pot', src: 'brass_pot_01', size: .23 }, { id: 'lime', src: 'food_lime_01', size: .105 },
+  { id: 'pom2', src: 'food_pomegranate_01', size: .12, tint: .86, k: .88 }, { id: 'onion', src: 'yellow_onion', size: .14 },
+  { id: 'spoon', src: 'wooden_spoon', size: .3 }, { id: 'lem2', src: 'lemon', size: .11, tint: .95, k: .92 },
+].map((o, i, all) => Object.assign(o, {
+  i, g: null, ready: false, t0: null, seed: i * 1.37 + .4, base: (i / all.length) * Math.PI * 2, delay: i * .09,
+  tag: document.querySelector(`[data-tag="${o.id}"]`), restQ: new THREE.Quaternion(), restY: 0, k: o.k || 1,
+}));
+const table = new THREE.Group();             // the bowl + everything that lands in it
+table.visible = false;
+scene.add(table);
+let bowl = null;
+const BOWL_D = .27;                           // carved plate diameter, metres
+
+function minYUnder(obj, q) {                  // lowest point of a centred model under rotation q
+  let minY = Infinity; const v = new THREE.Vector3();
+  obj.updateMatrixWorld(true);
+  obj.traverse(m => {
     if (!m.isMesh) return;
-    m.castShadow = true; m.frustumCulled = false;
-    for (const t of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (m.material[t]) m.material[t].anisotropy = aniso;
-    const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 2000));
-    for (let i = 0; i < pos.count; i += step) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).sub(center); verts.push(v.x, v.y, v.z); }
+    const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 1500));
+    for (let i = 0; i < pos.count; i += step) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).applyQuaternion(q); minY = Math.min(minY, v.y); }
   });
-  let first = true;
-  for (const o of objs.filter(x => x.src === key)) {
-    const inst = first ? root : root.clone(true);
-    first = false;
-    if (o.tint) inst.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.multiplyScalar(o.tint); } });
-    inst.position.copy(center).negate();
-    o.g.add(inst);
-    inst.traverse(m => owner.set(m, o));
-    const r = REST[o.id];
-    restM.makeRotationFromEuler(restEuler.set(r[2], r[3], r[4]));
-    const e = restM.elements; let minY = Infinity;
-    for (let i = 0; i < verts.length; i += 3) minY = Math.min(minY, e[1] * verts[i] + e[5] * verts[i + 1] + e[9] * verts[i + 2]);
-    o.lift = -minY;
-    o.radius = Math.max(size.x, size.z) / 2;
+  return minY;
+}
+
+async function loadHero() {
+  const srcs = [...new Set(dancers.map(o => o.src))];
+  await Promise.all(srcs.map(s => load(s).catch(e => console.warn('3D model failed to load:', s, e))));
+  for (const o of dancers) {
+    const base = await cache[o.src].catch(() => null); if (!base) continue;
+    const inst = base.userData.used ? base.clone(true) : base; base.userData.used = true;
+    if (o.tint) tint(inst, o.tint);
+    o.g = wrap(inst, 'center');
     o.g.visible = false;
-    scene.add(o.g, o.blob);
-    o.ready = true;
+    const n = NEST[o.id];
+    if (n) { o.restQ.setFromEuler(new THREE.Euler(n[2], n[3], n[4])); o.restY = -minYUnder(o.g, o.restQ) * o.k; }
+    scene.add(o.g); o.ready = true;
+  }
+  const pb = null;
+  if (pb) {
+    bowl = wrap(pb.userData.used ? pb.clone(true) : pb, 'bottom'); pb.userData.used = true;
+    const holder = new THREE.Group(); holder.add(bowl, blob(.4, .5));
+    const cb = await cache.carrot_cake.catch(() => null);
+    if (cb) { const ck = wrap(cb, 'bottom'); ck.scale.setScalar(.95); table.add(ck); table.userData.cake = ck; }
+    table.add(holder); table.userData.holder = holder;
   }
 }
-let pending = Object.keys(SRC).length;
-const done = () => { if (--pending === 0) ready(); };
-for (const key in SRC) {
-  const [id] = SRC[key];
-  loader.load(`${PH}gltf/1k/${id}/${id}_1k.gltf`, g => { setup(key, g.scene); done(); }, undefined, err => { console.warn('3D model yüklenemedi:', id, err); done(); });
+
+/* ======================= DISH SCENES (sections 02–04) ======================= */
+const stages = [...document.querySelectorAll('[data-3d]')].map(el => ({ el, sec: el.closest('.dish-sec'), kind: el.dataset['3d'], g: new THREE.Group(), parts: [], ready: false, span: .4 }));
+stages.forEach(s => { s.g.visible = false; scene.add(s.g); });
+const dirOf = (s) => (s.sec.classList.contains('dish-sec--l') ? -1 : 1);
+
+async function buildBake(s) {
+  const [board, cro] = await Promise.all([load('wooden_cutting_board'), load('croissant')]);
+  const b = wrap(board, 'bottom'), bs = b.userData.size;
+  s.g.add(b, blob(Math.max(bs.x, bs.z) * 1.3, .5));
+  const top = bs.y, W = bs.x, Dp = bs.z;
+  const spots = [[-W * .2, top, Dp * .18, 0, .5, 0], [W * .2, top, -Dp * .16, 0, -.7, 0], [W * .01, top + .055, Dp * .02, .1, 1.9, .14]];
+  spots.forEach((sp, i) => {
+    const c = wrap(i ? cro.clone(true) : cro, 'bottom'); c.children[0].scale.multiplyScalar(1.15); c.children[0].position.multiplyScalar(1.15);
+    s.g.add(c);
+    s.parts.push({ g: c, to: new THREE.Vector3(sp[0], sp[1], sp[2]), rot: new THREE.Euler(sp[3], sp[4], sp[5]), i });
+  });
+  s.board = b; s.span = Math.max(bs.x, bs.z) * 1.08;
+}
+async function buildCake(s) {
+  const [plate, cake] = await Promise.all([load('carved_wooden_plate'), load('strawberry_chocolate_cake')]);
+  const p = wrap(plate.userData.used ? plate.clone(true) : plate, 'bottom'); plate.userData.used = true;
+  const c = wrap(cake, 'bottom');
+  s.g.add(p, c, blob(.42, .5));
+  s.plate = p; s.cake = c; s.span = .34;
+}
+async function buildTea(s) {
+  const root = await load('tea_set_01');
+  const byName = {}; [...root.children].forEach(n => { byName[n.name.replace('tea_set_01_', '')] = n; });
+  // name → [x, y, z, ry, isLid]
+  const LAYOUT = {
+    plate_large_circular_03: [-.02, 0, -.045, 0], teapot_01: [-.02, .016, -.045, -.5], teapot_01_lid: [-.02, .016, -.045, -.5, 1],
+    sugar_cup_01: [.175, 0, -.11, .3], sugar_cup_01_lid: [.175, 0, -.11, .3, 1],
+    saucer_circular_03: [-.2, 0, .11, 0], cup_small_01: [-.2, .012, .11, 2.3],
+    saucer_circular_04: [.15, 0, .14, 0], cup_small_02: [.15, .012, .14, .7],
+  };
+  let k = 0;
+  for (const [name, L] of Object.entries(LAYOUT)) {
+    const n = byName[name]; if (!n) continue;
+    n.removeFromParent(); n.position.set(0, 0, 0);
+    const g = new THREE.Group(); g.add(n); s.g.add(g);
+    const a = k * 2.1 + .6;
+    s.parts.push({ g, to: new THREE.Vector3(L[0], L[1], L[2]), ry: L[3], lid: !!L[4], i: k, from: new THREE.Vector3(Math.cos(a) * .55, .32 + (k % 3) * .08, Math.sin(a) * .35) });
+    k++;
+  }
+  s.g.add(blob(.62, .4));
+  s.span = .6;
+}
+async function buildStages() {
+  for (const s of stages) {
+    try { await ({ bake: buildBake, cake: buildCake, tea: buildTea })[s.kind](s); s.ready = true; }
+    catch (e) { console.warn('3D scene failed:', s.kind, e); }
+  }
 }
 
-/* ---------- interaction: parallax + a little hop when you touch an ingredient ---------- */
-const mouse = { x: 0, y: 0, sx: 0, sy: 0, moved: false, px: -9, py: -9 };
-addEventListener('pointermove', e => {
-  mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1);
-  mouse.px = mouse.x; mouse.py = mouse.y; mouse.moved = true;
-}, { passive: true });
-addEventListener('pointerdown', e => { mouse.px = e.clientX / innerWidth * 2 - 1; mouse.py = -(e.clientY / innerHeight * 2 - 1); mouse.moved = true; }, { passive: true });
-const hits = [];
-function pick(t) {
-  ray.setFromCamera({ x: mouse.px, y: mouse.py }, camera);
-  hits.length = 0;
-  ray.intersectObjects(objs.filter(o => o.ready && o.g.visible).map(o => o.g), true, hits);
-  const o = hits[0] && owner.get(hits[0].object);
-  if (o && o.kick < 0 && t - o.lastKick > 1.3) { o.kick = 0; o.lastKick = t; }
-}
+heroPhase = false; ready(); buildStages();
+
+/* ---------- parallax ---------- */
+const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock();
+const v = new THREE.Vector3(), orbit = new THREE.Vector3(), land = new THREE.Vector3(), qT = new THREE.Quaternion(), qL = new THREE.Quaternion(), e3 = new THREE.Euler();
+const heroEl = document.querySelector('.hero');
+let drawn = true;
+
+function placeOnAnchor(s, worldShiftX) {     // put a stage group where its DOM box is on screen
+  const r = s.el.getBoundingClientRect();
+  const cx = (r.left + r.width / 2) / innerWidth * 2 - 1, cy = -((r.top + r.height / 2) / innerHeight * 2 - 1);
+  const w = r.width / innerWidth * 2 * halfW;
+  s.g.position.set(cx * halfW + worldShiftX * w, cy * halfH - w * .1, -DIST);
+  s.g.scale.setScalar(w / s.span);
+  return w;
+}
+
 function frame() {
   requestAnimationFrame(frame);
   if (document.hidden) return;
-  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime, rm = reduce.matches;
-  const { a, b, f } = stageNow();
-  const kp = rm ? 1 : 1 - Math.exp(-dt * 3.2);
-  const km = rm ? 0 : 1 - Math.exp(-dt * 2.2);
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime, rm = reduce.matches, vh = innerHeight;
+  const km = rm ? 0 : 1 - Math.exp(-dt * 2.4);
   mouse.sx += ((mobile ? 0 : mouse.x) - mouse.sx) * km;
   mouse.sy += ((mobile ? 0 : mouse.y) - mouse.sy) * km;
-  camera.position.set(camBase.x + mouse.sx * .06, camBase.y + mouse.sy * .035, camBase.z);
-  camera.lookAt(camTarget);
-  if (mouse.moved && !rm) { pick(t); mouse.moved = false; }
+  camera.position.set(mouse.sx * .05, mouse.sy * .03, 0);
+  camera.lookAt(0, 0, -DIST);
+  camera.updateMatrixWorld();
+  let any = false;
+
+  /* ----- hero ----- */
+  const hr = heroEl.getBoundingClientRect();
+  const heroOn = false;
+  const p = window.ferahHero ?? 0;
+  const shift = Math.max(0, (vh - hr.bottom) / vh) * 2 * halfH;   // after the pin, the table scrolls away with the page
   const isReady = document.body.classList.contains('is-ready');
-
-  for (const o of objs) {
-    if (!o.ready) continue;
-    if (o.t0 === null && isReady) o.t0 = t + (rm ? 0 : o.delay);
-    const tl = a === b ? 0 : ease(clamp(f * 1.35 - o.stg * .35));
-    target(a, o, o.A); target(b, o, o.B);
-    _p.lerpVectors(o.A.p, o.B.p, tl);
-    _p.y += Math.sin(Math.PI * tl) * .07;                       // arc: lift while travelling
-    _q2.slerpQuaternions(o.A.q, o.B.q, tl);
-    const s = o.A.s + (o.B.s - o.A.s) * tl, bob = rm ? 0 : o.A.bob + (o.B.bob - o.A.bob) * tl;
-    if (!rm) o.phase += dt * (o.A.spin + (o.B.spin - o.A.spin) * tl);
-    if (o.init) { o.cur.p.lerp(_p, kp); o.cur.q.slerp(_q2, kp); o.cur.s += (s - o.cur.s) * kp; }
-    else { o.cur.p.copy(_p); o.cur.q.copy(_q2); o.cur.s = s; o.init = true; }
-
-    // entrance: pop in from above and settle
-    const ap = o.t0 === null ? 0 : rm ? 1 : clamp((t - o.t0) / 1.3);
-    o.g.visible = ap > 0;
-    const as = ap >= 1 ? 1 : Math.max(0, easeOutBack(ap));
-    const drop = (1 - easeOut(ap)) * .3;
-
-    // hop + spin when touched
-    let hop = 0, hopA = 0;
-    if (o.kick >= 0) {
-      o.kick += dt / .95;
-      if (o.kick >= 1) o.kick = -1;
-      else { hop = Math.sin(Math.PI * o.kick) * .05 * o.cur.s; hopA = ease(o.kick) * Math.PI * 2; }
+  table.visible = heroOn && !!bowl;
+  if (heroOn) {
+    any = true;
+    const D = mobile ? Math.min(halfW * 2 * .7, halfH * 2 * .42) : Math.min(halfW * 2 * .44, halfH * 2 * .56);
+    const S = D / BOWL_D;
+    const bowlIn = rm ? 1 : clamp(easeOutBack(sstep(.24, .56, p)));
+    table.position.set(0, halfH * (mobile ? .1 : .07) + shift, -DIST);
+    table.rotation.set(.62 + mouse.sy * .04, -.7 + p * 1.1 + (rm ? 0 : t * .05), 0, 'XYZ');
+    table.scale.setScalar(S);
+    if (table.userData.holder) {
+      table.userData.holder.scale.setScalar(Math.max(1e-4, bowlIn));
+      table.userData.holder.position.y = (1 - bowlIn) * -.12;
     }
-    o.g.position.set(
-      o.cur.p.x + Math.sin(t * .7 + o.seed) * bob * .5,
-      o.cur.p.y + Math.sin(t * 1.1 + o.seed * 2) * bob + hop + drop,
-      o.cur.p.z);
-    o.g.quaternion.copy(o.cur.q);
-    if (hopA) o.g.quaternion.premultiply(_q.setFromAxisAngle(Y, hopA));
-    o.g.scale.setScalar(o.cur.s * as);
+    if (table.userData.cake) {
+      const c = table.userData.cake, L = rm ? 1 : bounce(sstep(.5, .74, p));
+      c.visible = sstep(.5, .74, p) > 0 || rm;
+      c.position.set(0, .008 + (1 - L) * .4, 0); c.rotation.set(0, (1 - L) * 3.5, 0);
+    }
+    table.updateMatrixWorld(true);
 
-    const sc = o.cur.s * as, h = Math.max(0, o.g.position.y - o.lift * sc);
-    o.blob.position.set(o.g.position.x, .002, o.g.position.z);
-    const rr = o.radius * sc * (1.3 + h * 3) * 2;
-    o.blob.scale.set(rr, 1, rr);
-    o.blob.material.opacity = .42 * clamp(1 - h * 2.6) * clamp(as);
+    const Rx = mobile ? halfW * .86 : Math.min(halfW * .78, halfH * 1.55);
+    const Ry = mobile ? halfH * .62 : halfH * .64;
+    const spinT = rm ? 0 : t * .16;
+    const tagsOn = 1 - sstep(.14, .34, p);
+    const k = mobile ? .62 : 1;
+    for (const o of dancers) {
+      if (!o.ready) continue;
+      if (o.t0 === null && isReady) o.t0 = t + (rm ? 0 : o.delay);
+      const ap = o.t0 === null ? 0 : rm ? 1 : clamp((t - o.t0) / 1.2);
+      const a = o.base + spinT + p * Math.PI * 2;
+      const ri = 1 - sstep(.1, .5, p) * .45;
+      orbit.set(Math.cos(a) * Rx * ri, -Math.sin(a) * Ry * ri + (rm ? 0 : Math.sin(t * .9 + o.seed) * .012) + shift, -DIST + Math.sin(a) * .34 * ri);
+      const orbitS = o.size * k * (1 + Math.sin(a) * .12) / o.g.userData.max;
+      e3.set(o.seed + (rm ? 0 : t * .32) + p * 5, o.seed * 2 + (rm ? 0 : t * .45) + p * 7, Math.sin(t * .4 + o.seed) * .3);
+      qT.setFromEuler(e3);
+
+      const L = easeIO(sstep(.24 + o.i * .03, .56 + o.i * .02, p));
+      land.set(0, halfH * .02 + shift, -DIST - .3);
+      const pos = v.lerpVectors(orbit, land, L);
+      pos.y += Math.sin(Math.PI * L) * .12;
+      const sc = orbitS * (1 - sstep(.5, 1, L)), vis = 1;
+      o.g.quaternion.copy(qT);
+      const s = sc * vis * Math.max(0, easeOutBack(ap));
+      o.g.visible = s > 1e-4;
+      o.g.position.copy(pos); o.g.position.y += (1 - Math.min(1, ap)) * .25;
+      o.g.scale.setScalar(Math.max(s, 1e-5));
+      if (o.tag) {
+        v.set(orbit.x, orbit.y + o.size * k * .62, orbit.z).project(camera);
+        o.tag.style.transform = `translate(${((v.x * .5 + .5) * innerWidth).toFixed(1)}px,${((-v.y * .5 + .5) * vh).toFixed(1)}px) translate(-50%,-100%)`;
+        o.tag.style.opacity = (tagsOn * clamp((ap - .5) * 2)).toFixed(3);
+      }
+    }
+  } else {
+    for (const o of dancers) { if (o.g) o.g.visible = false; if (o.tag) o.tag.style.opacity = 0; }
   }
-  renderer.render(scene, camera);
+
+  /* ----- dish scenes ----- */
+  for (const s of stages) {
+    const r = s.sec.getBoundingClientRect();
+    const on = s.ready && r.top < vh * 1.05 && r.bottom > -vh * .05;
+    s.g.visible = on;
+    if (!on) continue;
+    any = true;
+    const inn = rm ? 1 : clamp(1 - r.top / vh), e = easeOut(inn);
+    const pin = rm ? 0 : clamp(-r.top / (r.height - vh));
+    const dir = dirOf(s);
+    placeOnAnchor(s, (1 - e) * dir * 1.3);
+    const turn = rm ? 0 : t * .06;
+
+    if (s.kind === 'cake') {
+      s.g.rotation.set(.3 + pin * .55, -.6 + (1 - e) * dir * 2.4 + pin * 2.4 + turn, 0);
+      s.plate.position.y = (1 - e) * -.08;
+      const L = bounce(sstep(.3, 1, inn));
+      s.cake.position.set(0, .007 + (1 - L) * .45 + s.plate.position.y, 0);
+      s.cake.rotation.set(0, (1 - L) * 4, 0);
+    } else if (s.kind === 'bake') {
+      s.g.rotation.set(.45 + pin * .35, -.3 + (1 - e) * dir * 2 + pin * 1.8 + turn, 0);
+      for (const c of s.parts) {
+        const L = bounce(sstep(.25 + c.i * .14, .78 + c.i * .1, inn + pin * .5));
+        c.g.position.set(c.to.x, c.to.y + (1 - L) * .5, c.to.z);
+        c.g.rotation.set(c.rot.x + (1 - L) * 2.2, c.rot.y + (1 - L) * (3 - c.i), c.rot.z + (1 - L) * 1.2);
+        c.g.visible = L > 0;
+      }
+    } else if (s.kind === 'tea') {
+      s.g.rotation.set(.42 + pin * .3, -.45 + (1 - e) * dir * 1.6 + pin * 1.4 + turn, 0);
+      for (const c of s.parts) {
+        const q = c.lid ? easeOut(sstep(.02, .4, pin + (rm ? 1 : 0))) : easeOutBack(sstep(.12 + c.i * .06, .55 + c.i * .06, inn));
+        if (c.lid) {
+          c.g.position.set(c.to.x, c.to.y + (1 - q) * .3, c.to.z);
+          c.g.rotation.set(0, c.ry + (1 - q) * 3, (1 - q) * .6);
+        } else {
+          c.g.position.lerpVectors(c.from, c.to, clamp(q, 0, 1.2));
+          c.g.position.y = lerp(c.from.y, c.to.y, clamp(q));
+          c.g.rotation.set((1 - clamp(q)) * 2.4, c.ry + (1 - clamp(q)) * 3.5, (1 - clamp(q)) * 1.2);
+        }
+        c.g.visible = q > .001;
+      }
+    }
+  }
+
+  if (any) { renderer.render(scene, camera); drawn = true; }
+  else if (drawn) { renderer.clear(); drawn = false; }
 }
 requestAnimationFrame(frame);
 </script>
