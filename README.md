@@ -22,7 +22,7 @@ The page is told in chapters. Every chapter has its own colour, and the whole pa
 
 | | Chapter | What moves |
 |---|---|---|
-| **Hero** | *Your table is waiting* | Lamb chops searing in a pan, then a flambé, in a framed loop that drifts with the scroll. The headline rises in line by line. |
+| **Hero** | *Your table is waiting* | A large empty pan swings in from the side. As you scroll, herbs, pepper, garlic and butter rain onto a hovering steak, tomatoes, mushrooms and onion rings fly in from around it, spin and melt into the pan, and the steak lands with a splash and sizzles. There's no box and no background, and every ingredient is whole. The headline rises in line by line. |
 | **01** | *Love at first pour* | A ladle of sauce poured over fresh noodles. The clip is **scrubbed by the scroll**: scroll down and it pours, scroll up and it rewinds. |
 | **02** | *Butter, then more butter* | A live **3D** cutting board. Three croissants drop onto it and settle with a bounce. |
 | **03** | *Every plate, a canvas* | A chef dots sauce onto a plate, again scrubbed frame by frame with the scroll. |
@@ -67,6 +67,7 @@ The page is told in chapters. Every chapter has its own colour, and the whole pa
 
 ## Details
 
+- **Cut-out hero.** The hero clip was shot on a green screen and keyed frame by frame into transparent WebP images that follow the scroll. Anything the edge of the shot cuts off is removed, so loose ingredients appear whole and fade in rather than sliding in half-cut. The second camera angle is warped onto the first so the pan never jumps, and whole ingredients cut from the clip fly in around it as separate page elements.
 - **Scroll-scrubbed video.** Two clips are cut into WebP frame sequences and drawn to a canvas, so they play forwards and backwards with the scroll. Frames load only when a section is about to come into view.
 - **Live 3D.** The croissants and tea set are real glTF models rendered with three.js: soft studio lighting, soft shadows, and motion tied to the scroll. Each scene is pinned to its place in the page layout, so it lines up on any screen size.
 - **Calm scrolling.** Mouse-wheel scrolling is slowed a little and eased to a stop, so each scene plays out at a relaxed pace. Touch, keyboard and links scroll natively.
@@ -106,6 +107,6 @@ To publish it, GitHub Pages is enough: **Settings → Pages**, source `main`, fo
 
 ## Credits
 
-- **Footage:** [Pexels](https://www.pexels.com) videos [7818021](https://www.pexels.com/video/7818021/) (flambé), [40995590](https://www.pexels.com/video/40995590/) (sauce over noodles), [7008581](https://www.pexels.com/video/7008581/) (plating) and [19286021](https://www.pexels.com/video/19286021/) (sauce in the pot), used under the [Pexels License](https://www.pexels.com/license/).
+- **Footage:** [Pexels](https://www.pexels.com) videos [40995590](https://www.pexels.com/video/40995590/) (sauce over noodles), [7008581](https://www.pexels.com/video/7008581/) (plating) and [19286021](https://www.pexels.com/video/19286021/) (sauce in the pot), used under the [Pexels License](https://www.pexels.com/license/). The hero clip is AI-generated (Gemini).
 - **Dish photos:** [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license), cut out locally.
 - **3D models:** [Poly Haven](https://polyhaven.com), CC0 (croissant, wooden cutting board, tea set).

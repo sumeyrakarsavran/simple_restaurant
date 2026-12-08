@@ -116,23 +116,29 @@ html:not(.js) .loader{display:none}
 .js .reveal.in{opacity:1;transform:none}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,4vw,64px);padding:110px var(--gutter) 90px}
-.hero .mega{margin:22px 0 24px;font-size:clamp(56px,8.6vw,156px)}
+.hero{position:relative;height:240vh}
+.hero__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,2vw,40px);padding:100px var(--gutter) 80px calc(var(--gutter) + clamp(0px,5vw,110px))}
+.hero .mega{margin:22px 0 24px;font-size:clamp(52px,6.8vw,132px)}
 .hero .mega .w1,.hero .mega .w2{display:block;overflow:hidden;padding-bottom:.06em}
 .hero .mega b{display:inline-block;font-weight:inherit}
 .js .hero .mega b{transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
 .is-ready .hero .mega b{transform:none}
 .hero .lede{font-size:clamp(15px,1.2vw,18px);line-height:1.6;max-width:28rem;opacity:.72}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero__media{justify-self:center;height:min(76vh,54vw);aspect-ratio:3/4;border-radius:30px;overflow:hidden;background:#1a1410;box-shadow:0 50px 100px -40px rgba(40,15,5,.55);transform:translateY(calc(var(--hs,0) * -6vh)) scale(calc(1 - var(--hs,0) * .05))}
-.is-ready .hero__media.rise{transform:translateY(calc(var(--hs,0) * -6vh)) scale(calc(1 - var(--hs,0) * .05))}
-.hero__media video{width:100%;height:100%;object-fit:cover;display:block}
+.hero__scene{position:relative;align-self:center;justify-self:end;width:min(calc(100% + 7vw),calc((100vh - 170px) * 1.755));margin-right:calc(var(--gutter) * -.6);aspect-ratio:1183/674;background:url(assets/hero/f001.webp) center/100% 100% no-repeat;transform-origin:50% 66%;will-change:transform}
+.js .hero__scene{opacity:0}
+.hero__drop{position:absolute;left:0;top:0;width:var(--w);height:auto;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 12px 10px rgba(40,25,10,.22))}
+.js .hero__drop{opacity:0}
+.hero__scene.is-live{background:none}
+.hero__scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero__meta{position:absolute;left:var(--gutter);right:var(--gutter);bottom:28px;display:flex;justify-content:space-between;font-size:13px}
 .is-ready .hero__meta.rise{opacity:.6}
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr;padding:96px 22px 40px;gap:26px;align-content:start}
+  .hero{height:220vh}
+  .hero__pin{grid-template-columns:1fr;padding:96px 22px 40px;gap:26px;align-content:start}
   .hero .mega{font-size:clamp(48px,14vw,72px);margin:16px 0 16px}
-  .hero__media{height:auto;width:100%;max-height:48vh;aspect-ratio:4/5}
+  .hero__scene{align-self:start;justify-self:center;width:calc(100% + 44px);margin:0 -22px}
+  .hero__pin{padding-left:22px}
 }
 
 /* ---------- DISH SECTIONS (pinned, full colour) ---------- */
@@ -377,6 +383,7 @@ legend{margin-bottom:7px}
 
   <!-- HERO -->
   <section class="hero" data-bg="#f6f1e7" data-fg="#1f1a15" data-dot="Intro" aria-label="Introduction">
+   <div class="hero__pin">
     <div class="hero__copy">
       <p class="eyebrow rise" style="--d:.2s">Ferah · Anatolian kitchen · Istanbul</p>
       <h1 class="mega"><span class="w1"><b style="--d:.3s">Your table</b></span><span class="w2"><b style="--d:.42s"><em>is waiting</em></b></span></h1>
@@ -386,8 +393,19 @@ legend{margin-bottom:7px}
         <a class="pill pill--ghost" href="#menu">See the menu</a>
       </div>
     </div>
-    <div class="hero__media rise" style="--d:.45s"><video src="assets/video/fire-flambe.mp4" poster="assets/video/fire-flambe.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
+    <div class="hero__scene" data-frames="96" data-cut="72" aria-hidden="true"><canvas width="1183" height="674"></canvas>
+      <img class="hero__drop" src="assets/hero/i-herb.webp" alt="" style="--w:12%" data-a="0.06" data-b="0.3" data-x0="31" data-y0="16" data-x1="52" data-y1="66" data-r0="-20" data-spin="160">
+      <img class="hero__drop" src="assets/hero/i-thyme.webp" alt="" style="--w:17.2%" data-a="0.1" data-b="0.32" data-x0="12" data-y0="53" data-x1="46" data-y1="64" data-r0="14" data-spin="-200">
+      <img class="hero__drop" src="assets/hero/i-garlic.webp" alt="" style="--w:9%" data-a="0.16" data-b="0.38" data-x0="72" data-y0="10" data-x1="60" data-y1="72" data-r0="30" data-spin="300">
+      <img class="hero__drop" src="assets/hero/i-onion.webp" alt="" style="--w:12.2%" data-a="0.3" data-b="0.52" data-x0="88" data-y0="20" data-x1="57" data-y1="66" data-r0="-18" data-spin="-340">
+      <img class="hero__drop" src="assets/hero/i-tomato.webp" alt="" style="--w:9.1%" data-a="0.33" data-b="0.55" data-x0="93" data-y0="72" data-x1="62" data-y1="74" data-r0="10" data-spin="260">
+      <img class="hero__drop" src="assets/hero/i-mushroom2.webp" alt="" style="--w:11%" data-a="0.34" data-b="0.56" data-x0="84" data-y0="88" data-x1="58" data-y1="78" data-r0="-12" data-spin="200">
+      <img class="hero__drop" src="assets/hero/i-vine.webp" alt="" style="--w:20.2%" data-a="0.36" data-b="0.58" data-x0="14" data-y0="24" data-x1="44" data-y1="70" data-r0="-10" data-spin="120">
+      <img class="hero__drop" src="assets/hero/i-mushroom.webp" alt="" style="--w:8.4%" data-a="0.38" data-b="0.57" data-x0="9" data-y0="78" data-x1="40" data-y1="74" data-r0="16" data-spin="-240">
+      <img class="hero__drop" src="assets/hero/i-tomato2.webp" alt="" style="--w:9%" data-a="0.4" data-b="0.59" data-x0="22" data-y0="92" data-x1="38" data-y1="70" data-r0="-30" data-spin="-300">
+    </div>
     <div class="hero__meta rise" style="--d:.9s"><span>Moda, Istanbul</span><span>Tue–Sun · 12:00–23:00</span></div>
+   </div>
   </section>
 
   <!-- DISHES -->
@@ -684,6 +702,64 @@ legend{margin-bottom:7px}
   scrubs.forEach(sc => sio.observe(sc.sec));
   const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce.matches) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .05 });
   $$('video').forEach(vd => vio.observe(vd));
+
+  // hero: the pan and the hands, cut out of the footage. The page drives it:
+  // the pan swings in from the side and floats, the frames follow the scroll, whole
+  // ingredients fly in from around it, spin and melt into the pan, the pan jolts when
+  // the steak lands, and it spins away as you leave.
+  const scene = $('.hero__scene');
+  if (scene) {
+    const cv = $('canvas', scene), ctx = cv.getContext('2d');
+    const N = +scene.dataset.frames, CUT = +scene.dataset.cut || -1, imgs = [];
+    const ok = im => im && im.complete && im.naturalWidth > 0;
+    for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = 'assets/hero/f' + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im; }
+    const drops = $$('.hero__drop', scene).map(el => { const d = el.dataset; return { el, a: +d.a, b: +d.b, x0: +d.x0, y0: +d.y0, x1: +d.x1, y1: +d.y1, r0: +d.r0, spin: +d.spin }; });
+    const easeOut = t => 1 - Math.pow(1 - t, 3), easeIn = t => t * t;
+    let shown = -1, cur = 0, t0 = 0, last = 0, inView = true, SW = 1, SH = 1, jolt = 0, idx = 0;
+    const size = () => { SW = scene.offsetWidth; SH = scene.offsetHeight; };
+    size(); addEventListener('resize', size);
+    const draw = i => {
+      let j = i; while (j > 0 && !ok(imgs[j])) j--;
+      if (j === shown || !ok(imgs[j])) return;
+      ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(imgs[j], 0, 0, cv.width, cv.height); shown = j;
+      scene.classList.add('is-live');
+    };
+    const run = now => {
+      requestAnimationFrame(run);
+      const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
+      if (!inView) return;
+      if (!t0 && document.body.classList.contains('is-ready')) t0 = now;
+      const rm = reduce.matches, vh = innerHeight, r = hero.getBoundingClientRect();
+      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      const cook = clamp(p / .78), out = rm ? 0 : clamp((p - .8) / .2);
+      // the frames follow the scroll, eased so a flick of the wheel still plays smoothly
+      cur += ((rm ? N - 1 : cook * (N - 1)) - cur) * (1 - Math.pow(.0005, dt));
+      const ni = Math.round(cur);
+      if (!rm && (idx < CUT) !== (ni < CUT)) jolt = 1;
+      idx = ni; draw(ni);
+      jolt *= Math.pow(.003, dt);
+      // the pan: swings in from the right on arrival, tilts while it cooks, spins away at the end
+      const e = rm ? 1 : t0 ? easeOut(clamp((now - t0) / 1600)) : 0;
+      const fl = rm ? 0 : 1, sh = jolt * Math.sin(now / 38);
+      const tx = (1 - e) * 60 - out * 10, ty = -out * 16 + fl * Math.sin(now / 1500) * .7 + jolt * 1.2;
+      const rot = (1 - e) * 38 - Math.sin(cook * Math.PI) * 3 - out * 26 + fl * Math.sin(now / 2300) * .8 + sh * 2.4;
+      const sc = (.7 + .3 * e) * (1 + .05 * cook) * (1 - .3 * out) * (1 + .045 * jolt);
+      scene.style.transform = 'translate(' + tx.toFixed(2) + 'vw,' + ty.toFixed(2) + 'vh) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+      scene.style.opacity = (e * (1 - .4 * out)).toFixed(3);
+      // whole ingredients: hover around the pan, then fly in spinning and melt into it
+      drops.forEach((d, k) => {
+        const s = rm ? 1 : clamp((p - d.a) / (d.b - d.a)), melt = clamp((s - .8) / .2);
+        const bob = (1 - s) * Math.sin(now / 850 + k * 1.9) * 1.6;
+        const X = (d.x0 + (d.x1 - d.x0) * easeOut(s)) * SW / 100, Y = (d.y0 + (d.y1 - d.y0) * easeIn(s) + bob) * SH / 100;
+        const R = d.r0 + d.spin * easeOut(s) + (1 - s) * Math.sin(now / 1100 + k) * 6;
+        const S = (1 - .45 * s) * (1 - .5 * melt);
+        d.el.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px) translate(-50%,-50%) rotate(' + R.toFixed(1) + 'deg) scale(' + S.toFixed(3) + ')';
+        d.el.style.opacity = (e * (1 - melt)).toFixed(3);
+      });
+    };
+    requestAnimationFrame(run);
+    new IntersectionObserver(es => es.forEach(en => { inView = en.isIntersecting; })).observe(hero);
+  }
   const dishSecs = $$('.dish-sec');
   const meze = $('.meze'), rps = $$('.rp');
   const about = $('.about');
